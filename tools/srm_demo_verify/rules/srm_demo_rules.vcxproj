@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- The rules of the srm demo verifier (spec F.6, F.8): VerifyFile, report, policy reader, rule table and rules.
+       Linked into srm_demo_verify.exe and XR_3DA.exe. The format and crypto sources are not in here: each binary
+       compiles them itself. Compiled with /arch:SSE2 /fp:strict, without precompiled header. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Mixed|Win32">
+      <Configuration>Mixed</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{54476377-C3DA-44EA-ADBE-EC513C66DF02}</ProjectGuid>
+    <RootNamespace>srm_demo_rules</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>..\..\..\libraries\$(Configuration)\</OutDir>
+    <IntDir>..\..\..\intermediate\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Mixed|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="SrmPolicy.h" />
+    <ClInclude Include="SrmRule.h" />
+    <ClInclude Include="SrmVerify.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="SrmInfo.cpp" />
+    <ClCompile Include="SrmPolicy.cpp" />
+    <ClCompile Include="SrmReport.cpp" />
+    <ClCompile Include="SrmRuleTable.cpp" />
+    <ClCompile Include="SrmRuleX01.cpp" />
+    <ClCompile Include="SrmRuleX02.cpp" />
+    <ClCompile Include="SrmRuleX03.cpp" />
+    <ClCompile Include="SrmRuleX04.cpp" />
+    <ClCompile Include="SrmRuleX05.cpp" />
+    <ClCompile Include="SrmRuleX06.cpp" />
+    <ClCompile Include="SrmRuleX07.cpp" />
+    <ClCompile Include="SrmRuleX08.cpp" />
+    <ClCompile Include="SrmRuleX09.cpp" />
+    <ClCompile Include="SrmRuleX10.cpp" />
+    <ClCompile Include="SrmRuleX11.cpp" />
+    <ClCompile Include="SrmRuleX12.cpp" />
+    <ClCompile Include="SrmRuleX14.cpp" />
+    <ClCompile Include="SrmRuleX16.cpp" />
+    <ClCompile Include="SrmRuleX17.cpp" />
+    <ClCompile Include="SrmRuleX18.cpp" />
+    <ClCompile Include="SrmVerify.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

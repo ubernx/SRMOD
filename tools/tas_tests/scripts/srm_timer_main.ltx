@@ -1,0 +1,21 @@
+; Default script of the srm_timer_lockstep scenario (plan 2026-11-19-srm-timer-sync, 5.2). The
+; scenario installs it as <APPDATA>\tas_scripts\main.ltx. With tas_replayer_saveloaded_default 1
+; it autostarts after every load on every level, so it needs no start zone. It dumps the speedrun
+; timer on its first tick (s0) and 100, 500, 600 and 802 ticks later, and takes a split right before
+; the dump s500, so Map is 0 there and 1 s at s600. The dump s802 lands on tick 804, where IGT
+; after a main-menu load is 8.030 s, a value the timer panel once showed as 0:08.029.
+
+[script_stats]
+script_type = default
+
+[script_event]
+srm_timer_dump s0
+waitPH(100)
+srm_timer_dump s100
+waitPH(400)
+timer_start_split
+srm_timer_dump s500
+waitPH(100)
+srm_timer_dump s600
+waitPH(202)
+srm_timer_dump s802

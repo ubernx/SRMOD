@@ -1,0 +1,113 @@
+@log options_keys begin
+@timeout 300
+@wait_menu
+@wait_frames 10
+cfg_save tas_test_binds_before
+tas_editor_options press button btn_options
+@wait_frames 5
+tas_editor_options tab 3
+@wait_frames 5
+@log options_keys step opened
+tas_editor_options_dump
+tas_editor_options scroll group TAS Editor
+@wait_frames 5
+tas_editor_ui screenshot options_keys_720
+@wait_frames 5
+tas_editor_options scroll play_pause
+@wait_frames 3
+tas_editor_options point row play_pause 0
+@wait_frames 3
+@wait_ms 400
+tas_editor_options mouse down
+@wait_frames 2
+tas_editor_options mouse up
+@wait_frames 2
+@log options_keys step editing
+tas_editor_options_dump
+tas_editor_options key kESCAPE
+@wait_frames 2
+@log options_keys step escape
+tas_editor_options_dump
+@wait_ms 400
+tas_editor_options mouse down
+@wait_frames 2
+tas_editor_options mouse up
+@wait_frames 2
+tas_editor_options key kP
+@wait_frames 2
+@log options_keys step captured
+tas_editor_options_dump
+tas_editor_options press button btn_accept
+@wait_frames 5
+@log options_keys step accepted
+tas_editor_options_dump
+cfg_save tas_test_binds_after
+tas_editor_options press button btn_options
+@wait_frames 5
+tas_editor_options tab 3
+@wait_frames 5
+tas_editor_options scroll fly_forward
+@wait_frames 3
+tas_editor_options point row fly_forward 1
+@wait_frames 3
+@wait_ms 400
+tas_editor_options mouse down
+@wait_frames 2
+tas_editor_options mouse up
+@wait_frames 2
+tas_editor_options key kP
+@wait_frames 2
+@log options_keys step pending
+tas_editor_options_dump
+tas_editor_options press button btn_cancel
+@wait_frames 5
+tas_editor_options press button btn_options
+@wait_frames 5
+tas_editor_options tab 3
+@wait_frames 5
+@log options_keys step reopened
+tas_editor_options_dump
+tas_editor_options scroll play_pause
+@wait_frames 5
+tas_editor_ui screenshot options_keys_rows_720
+@wait_frames 5
+tas_editor_options press button btn_keyb_default
+@wait_frames 5
+@log options_keys step defaulted
+tas_editor_options_dump
+tas_editor_options press button btn_cancel
+@wait_frames 5
+tas_editor_options press button btn_options
+@wait_frames 5
+tas_editor_options tab 3
+@wait_frames 5
+@log options_keys step default_cancelled
+tas_editor_options_dump
+bind llookout kJ
+tas_editor_options press button btn_keyb_default
+@wait_frames 5
+@log options_keys step default_page
+tas_editor_options_dump
+tas_editor_options press button btn_accept
+@wait_frames 5
+@log options_keys step default_accepted
+tas_editor_options_dump
+cfg_save tas_test_binds_default
+tas_editor_options press button btn_options
+@wait_frames 5
+tas_editor_options tab 3
+@wait_frames 5
+tas_editor_options scroll group TAS Editor
+@wait_frames 3
+vid_mode 1024x768
+vid_restart
+@wait_frames 20
+tas_editor_options scroll group TAS Editor
+@wait_frames 5
+tas_editor_ui screenshot options_keys_768
+@wait_frames 5
+tas_editor_options press button btn_cancel
+@wait_frames 5
+@log options_keys end
+@flush
+quit

@@ -1,0 +1,22 @@
+[script_stats]
+script_type = extended
+save_name = x
+
+[editor]
+key1 = a
+
+[script_event]
+; c1
+waitMS(1)
+// c2
+;@ label="a"
+waitMS(2)
+
+   
+[script_event] ; c
+waitMS(3)
+[editor]
+key2 = b
+waitMS(98)
+[script_event]
+waitMS(4)

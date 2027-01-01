@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- srm_demo_verify.exe, the front of the srm demo verifier (spec F.8). The format and crypto sources of the demo
+       system are compiled here, the rules come from srm_demo_rules.lib, zlib from srm_zlib.lib. policy make uses the
+       recorder's archive reader and class rules (srm_demo/rec, with the writer files they need to link) and the LZO
+       decoder of xrCompress\lzo. XR_3DA.vcxproj puts the policy folder beside exe and tool
+       (SrmPolicyFolder.targets). build.bat builds the same program without MSBuild. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Mixed|Win32">
+      <Configuration>Mixed</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{EE7B51F2-BA44-4ADB-B010-37408FF24337}</ProjectGuid>
+    <RootNamespace>srm_demo_verify</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>..\..\binaries\$(Configuration)\</OutDir>
+    <IntDir>..\..\intermediate\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Mixed|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="SrmPolicyMake.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmArchive.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmLedgerClass.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmRing.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmSanitise.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmTakeFiles.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmTakeMachine.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\rec\SrmWriter.cpp" />
+    <ClCompile Include="..\..\xrCompress\lzo\lzo1x_d2.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmCodec.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmContainer.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmDeflate.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmIndex.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmRecords.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmRecordsWorld.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmSealed.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\format\SrmStructure.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\crypto\SrmCryptoCng.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\crypto\SrmSeal.cpp" />
+    <ClCompile Include="..\..\xr_3da\srm_demo\crypto\SrmSha256.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="build.bat" />
+    <None Include="make_policy.bat" />
+    <None Include="SrmPolicyFolder.targets" />
+    <None Include="policy\files_srmod_full.txt" />
+    <None Include="policy\files_srmod_own.txt" />
+    <None Include="policy\builds.txt" />
+    <None Include="policy\cvars.txt" />
+    <None Include="policy\limits.txt" />
+    <None Include="policy\modules.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="rules\srm_demo_rules.vcxproj">
+      <Project>{54476377-C3DA-44EA-ADBE-EC513C66DF02}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\xr_3da\srm_zlib\srm_zlib.vcxproj">
+      <Project>{362D64F9-B4D9-42C7-BFE0-E8F9A464F1CD}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

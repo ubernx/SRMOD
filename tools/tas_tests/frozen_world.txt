@@ -1,0 +1,20 @@
+@log frozen_world begin
+tas_replayer 1
+tas_replayer_level_scripts 0
+tas_replayer_saveloaded_default 1
+tas_lockstep 0
+tas_lockstep_auto 1
+tas_strafebot 0
+@wait_menu
+; The scenario tools/tas_scenarios/frozen_world.py replaces the next comment line with the
+; dev host commands set in the menu, and the comment after the start command with the lines
+; run while the script plays. As it is, the file is the live run.
+;SETUP
+tas_trace TRACE
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+;DURING
+@wait_script_actor
+@wait_frames 5
+@log frozen_world end
+@flush
+quit

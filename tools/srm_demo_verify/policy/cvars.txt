@@ -1,0 +1,14 @@
+# The watch list (spec F.2, F.8, rule X8): <command> <allowed value> ...
+# A value outside the allowed ones is listed; a change that no command made is a finding. ph_frequency and ph_iterations
+# are these values in all 582 takes of waves 1 to 3.
+ph_frequency 100
+ph_iterations 18
+# Switches a table of other settings (srm_pure 1: what is not allowed in a normal run has no effect). Both values are allowed; a
+# change without its command is not.
+srm_pure 0 1
+# Commands that only a self-built exe has (a build with DEBUG or without MASTER_GOLD); "1." is how the game writes 1.
+ph_timefactor 1 1.
+g_god off
+g_unlimitedammo off
+# Not here: g_game_difficulty (the game's scripts set it without a command) and the player's own settings. X8 lists
+# their changes all the same.

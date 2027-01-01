@@ -1,0 +1,20 @@
+[tas_replayer] level script 'tasc_reject_nolevel.ltx' is missing level_name=
+[tas_replayer] level script 'tasc_reject_nozone.ltx' is missing a valid start_zone=zone(...) definition
+[tas_replayer] unknown toggle token '+forward // hold' in 'tasc_console.ltx'
+[tas_replayer] unknown toggle token '+bogus' in 'tasc_console.ltx'
+[tas_replayer] run() target 'tasc_missing' not found in 'tasc_include.ltx'
+[tas_replayer] run() target 'tasc_plain_level' is not script_type=extended
+[tas_replayer] invalid liftbounce() argument 'back, 501, 0, 0' in 'tasc_lift.ltx'
+[tas_replayer] invalid liftaccel() argument 'back, 3, floor=1.5, ceiling=1' in 'tasc_lift_ceiling.ltx'
+[tas_replayer] invalid liftbounce() argument 'back, 3, 0, 0, ceiling=nan' in 'tasc_lift_ceiling.ltx'
+[tas_replayer] invalid liftturn() argument '5, key=up' in 'tasc_lift_opt.ltx'
+[tas_replayer] invalid liftaccel() argument 'back, 10, lazyheight=12' in 'tasc_lift_opt.ltx'
+[tas_replayer] invalid liftprimerfast() argument 'back' in 'tasc_lift_opt.ltx'
+[tas_replayer] invalid yaw() argument '1,5' in 'tasc_numbers.ltx'
+[tas_replayer] invalid yaw() argument '' in 'tasc_numbers.ltx'
+[tas_replayer] recursive run() detected in 'tasc_rec_a.ltx'
+[tas_replayer] invalid zone() argument '1,2,3|1,1,1,0,0|5' in 'tasc_zones.ltx'
+[tas_replayer] invalid zone() argument '1,2,3|1,1,1,0' in 'tasc_zones.ltx'
+[tas_replayer] scripts reloaded
+[tas_replayer] level script 'tasc_reject_nolevel.ltx' is missing level_name=
+[tas_replayer] level script 'tasc_reject_nozone.ltx' is missing a valid start_zone=zone(...) definition

@@ -1,0 +1,6 @@
+tools/tas_tests/scripts/barlift.ltx -text
+tools/tas_tests/scripts/bardefault2.ltx -text
+tools/tas_tests/elev_zone/** -text
+tools/tas_tests/scripts/garmain10.ltx -text
+gamedata/scripts/gulag_pripyat.script -text
+/release.bat text eol=crlf

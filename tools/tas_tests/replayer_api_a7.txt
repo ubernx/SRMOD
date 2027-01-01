@@ -1,0 +1,15 @@
+@log replayer_api_a7 begin
+tas_replayer 1
+tas_replayer_level_scripts 0
+tas_replayer_saveloaded_default 1
+tas_lockstep 0
+tas_lockstep_auto 1
+@wait_menu
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+@wait_script
+tas_replayer_selftest programs
+tas_replayer_exec "tas_strafebot 0; tas_strafebot_side 1; +forward; waitPH(100000)"
+@wait_frames 30
+@log replayer_api_a7 end
+@flush
+quit

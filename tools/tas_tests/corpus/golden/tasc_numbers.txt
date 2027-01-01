@@ -1,0 +1,19 @@
+# tas_dump v1
+file tasc_numbers.ltx
+accepted 1
+type extended
+level_key tascnumbers
+start_zone 0
+event waitPH(4);waitPH(4.0);waitPH(+4);waitPH(4e0);waitPH(0x4p0);waitPH(4.2);waitMS(inf);waitMS(nan);yaw(-0);yaw(1,5);yaw();loadingStage(2.5);yawspeed(-30)
+cell 0 200 40800000
+cell 1 200 40800000
+cell 2 200 40800000
+cell 3 200 40800000
+cell 4 200 40800000
+cell 5 200 40866666
+cell 6 201 7F800000
+cell 7 201 7FFFFFFF
+cell 8 204 80000000
+cell 9 208 40400000
+cell 10 202 C1F00000
+# end cells=11 zones=0 console=0

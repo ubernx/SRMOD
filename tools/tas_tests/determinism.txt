@@ -1,0 +1,32 @@
+@log determinism begin
+tas_replayer 1
+tas_replayer_level_scripts 0
+tas_replayer_saveloaded_default 1
+tas_lockstep 1
+tas_lockstep_auto 1
+tas_strafebot 0
+@wait_menu
+tas_trace det_full
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+@wait_script_start
+@move_up 6
+@wait_script_actor
+@wait_frames 300
+@actor
+tas_trace det_quick1
+load tas_test_cnpp
+@wait_script_start
+@move_up 6
+@wait_script_actor
+@wait_frames 300
+@actor
+tas_trace det_quick2
+load tas_test_cnpp
+@wait_script_start
+@move_up 6
+@wait_script_actor
+@wait_frames 300
+@actor
+@log determinism end
+@flush
+quit

@@ -1,0 +1,25 @@
+; Template of the srm_timer_human scenario (plan 2026-11-19-srm-timer-sync, 5.3). The
+; scenario keeps "main" and "end" always and "h6" (a pause outside lockstep, check H6) only
+; when the environment variable SRM_TIMER_PAUSE_CHECK is 1 (srm_timer_common.select_blocks).
+;; block main
+@timeout 300
+@wait_menu
+start server(tas_test_srm/single/alife/load) client(localhost)
+@wait_level
+srm_timer_dump h0
+@wait_frames 300
+srm_timer_dump h1
+load tas_test_srm
+@wait_level
+@wait_frames 300
+srm_timer_dump h2
+;; block h6
+main_menu on
+@wait_ms 1000
+srm_timer_dump h6a
+@wait_ms 1000
+srm_timer_dump h6b
+main_menu off
+;; block end
+@flush
+quit

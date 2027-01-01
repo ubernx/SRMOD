@@ -1,0 +1,26 @@
+; A changed text of the checkpoints scenario (tools/tas_scenarios/checkpoints.py, Task 12 of plan
+; 1): tools/tas_tests/scripts/tas_test_base.ltx with its first node changed (waitPH(5) is
+; waitPH(8)). Loaded in the editor and replayed outside it as tas_test_base_wait.ltx is.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++autosprint
++forward
+waitPH(8)
+-forward
+waitPH(35)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(40)
+-crouch
+airborne()
+waitPH(300)
+-forward
+-autosprint

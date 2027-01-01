@@ -1,0 +1,34 @@
+@log baseline_bar begin
+tas_replayer 1
+tas_replayer_level_scripts 1
+tas_replayer_saveloaded_default 0
+tas_lockstep 0
+tas_lockstep_auto 1
+tas_strafebot 1
+@wait_menu
+tas_trace bar_full
+@conditions bar_full_cond
+start server(tas_barstrafed/single/alife/load) client(localhost)
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@wait_frames 5
+tas_trace bar_quick1
+@conditions bar_quick1_cond
+load tas_barstrafed
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@wait_frames 5
+tas_trace bar_quick2
+@conditions bar_quick2_cond
+load tas_barstrafed
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@log baseline_bar end
+@flush
+quit

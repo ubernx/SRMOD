@@ -1,0 +1,34 @@
+@log mesh_flags begin
+tas_replayer 1
+tas_replayer_level_scripts 1
+tas_replayer_saveloaded_default 0
+tas_lockstep 0
+tas_lockstep_auto 1
+tas_strafebot 1
+@wait_menu
+tas_editor_dev triflags_poison 0
+tas_trace flags_t0
+start server(tas_test_bar/single/alife/load) client(localhost)
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@wait_frames 5
+tas_editor_dev triflags_poison 1
+tas_trace flags_t1
+load tas_test_bar
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@wait_frames 5
+tas_editor_dev triflags_poison 0
+tas_trace flags_t2
+load tas_test_bar
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@log mesh_flags end
+@flush
+quit

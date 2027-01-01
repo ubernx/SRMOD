@@ -1,0 +1,11 @@
+; script_roots scenario: installed as <app data>\tas_scripts\main.ltx, the default script from
+; the application-data root. It autostarts after the load of tas_test_cnpp; the second game
+; start of the scenario adds "autostart = off" to [script_stats], and then it must not.
+
+[script_stats]
+script_type = default
+
+[script_event]
++forward
+waitPH(50)
+-forward

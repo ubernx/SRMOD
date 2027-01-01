@@ -1,0 +1,19 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="SrmRayShaders" BeforeTargets="ClCompile"
+          Inputs="$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl;$(MSBuildThisFileDirectory)..\srm_demo\SrmEffectorParams.inl"
+          Outputs="$(IntDir)FxDxr.h;$(IntDir)FxResolve.h;$(IntDir)FxDenoise.h;$(IntDir)FxBlend.h">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="&quot;$(WindowsSDK_ExecutablePath_x64.Split(';')[0])\dxc.exe&quot; -nologo -D USE_DXR=1 -T cs_6_5 -E main -Fh &quot;$(IntDir)FxDxr.h&quot; -Vn kFxDxr &quot;$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl&quot;" />
+    <Exec Command="&quot;$(WindowsSDK_ExecutablePath_x64.Split(';')[0])\fxc.exe&quot; /nologo /D USE_DXR=0 /T cs_5_1 /E resolve /Fh &quot;$(IntDir)FxResolve.h&quot; /Vn kFxResolve &quot;$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl&quot;" />
+    <Exec Command="&quot;$(WindowsSDK_ExecutablePath_x64.Split(';')[0])\fxc.exe&quot; /nologo /D USE_DXR=0 /T cs_5_1 /E denoise /Fh &quot;$(IntDir)FxDenoise.h&quot; /Vn kFxDenoise &quot;$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl&quot;" />
+    <Exec Command="&quot;$(WindowsSDK_ExecutablePath_x64.Split(';')[0])\fxc.exe&quot; /nologo /D USE_DXR=0 /T cs_5_1 /E blend /Fh &quot;$(IntDir)FxBlend.h&quot; /Vn kFxBlend &quot;$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl&quot;" />
+  </Target>
+  <!-- fxc needs a minute or more for the software traversal. The x64 helper runs only DXR and skips it. -->
+  <Target Name="SrmRayCompute" BeforeTargets="ClCompile" Condition="'$(SrmRaysWorker)'!='true'"
+          Inputs="$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl;$(MSBuildThisFileDirectory)..\srm_demo\SrmEffectorParams.inl"
+          Outputs="$(IntDir)FxCompute.h">
+    <MakeDir Directories="$(IntDir)" />
+    <Message Importance="high" Text="Compiling the Compute ray shader with fxc. This takes a minute or more." />
+    <Exec Command="&quot;$(WindowsSDK_ExecutablePath_x64.Split(';')[0])\fxc.exe&quot; /nologo /D USE_DXR=0 /T cs_5_1 /E main /Fh &quot;$(IntDir)FxCompute.h&quot; /Vn kFxCompute &quot;$(MSBuildThisFileDirectory)srm_demo\play\SrmEffectorTrace.hlsl&quot;" />
+  </Target>
+</Project>

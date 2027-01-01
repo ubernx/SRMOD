@@ -1,0 +1,24 @@
+@log stats_compare splits begin
+@timeout 540
+@wait_menu
+tas_editor_open tas_test_sc_bar
+@wait editor edit
+tas_editor_split_add {SPLIT_A}
+tas_editor_split_add {SPLIT_B}
+tas_editor_ref_add {REF_A}
+tas_editor_ref_add {REF_B}
+@wait editor edit
+tas_editor_save
+@wait editor edit
+tas_editor_dump
+tas_editor_stats summary
+tas_editor_compare tas_test_sc_var
+tas_editor_compare tas_test_sc_moved
+tas_editor_snapshot
+tas_editor_compare snapshot_1
+tas_editor_compare off
+tas_editor_close
+@wait_menu
+@log stats_compare splits end
+@flush
+quit

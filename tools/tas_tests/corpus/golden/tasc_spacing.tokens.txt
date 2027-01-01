@@ -1,0 +1,24 @@
+# tas_tokens v1
+token 0 hold opcode=4 hold=1 value=3F800000 zone=0 name=forward text=+ forward
+token 1 wait opcode=201 hold=0 value=40A00000 zone=0 name=waitms text=waitMS (5)
+token 2 wait opcode=201 hold=0 value=40A00000 zone=0 name=waitms text=waitMS(5)x
+token 3 pulse opcode=107 hold=0 value=00000000 zone=0 name=jump text=jump
+token 4 pulse opcode=117 hold=0 value=00000000 zone=0 name=use text=use
+token 5 pulse opcode=104 hold=0 value=00000000 zone=0 name=drop text=drop
+token 6 wait opcode=201 hold=0 value=40C00000 zone=0 name=waitms text=waitMS(6)
+token 7 wait opcode=200 hold=0 value=3F800000 zone=0 name=waitph text=waitPH(1)
+token 8 wait opcode=200 hold=0 value=40000000 zone=0 name=waitph text=waitPH(2)
+token 9 hold opcode=4 hold=0 value=00000000 zone=0 name=forward text=-forward
+token 10 wait opcode=201 hold=0 value=40E00000 zone=0 name=waitms text=waitMS(7)
+cell 0 token=0
+cell 1 token=1
+cell 2 token=2
+cell 3 token=3
+cell 4 token=4
+cell 5 token=5
+cell 6 token=6
+cell 7 token=7
+cell 8 token=8
+cell 9 token=9
+cell 10 token=10
+# end tokens=11 cells=11

@@ -1,0 +1,110 @@
+# tas_tokens v1
+token 0 function opcode=204 hold=0 value=C2300000 zone=0 name=yaw text=yaw(-44)
+token 1 function opcode=205 hold=0 value=41C80000 zone=0 name=pitch text=pitch(25)
+token 2 hold opcode=16 hold=1 value=3F800000 zone=0 name=autosprint text=+autosprint
+token 3 hold opcode=4 hold=1 value=3F800000 zone=0 name=forward text=+forward
+token 4 wait opcode=211 hold=0 value=00000000 zone=1 43A20000 40C00000 C321C000 40000000 40400000 00000000 42300000 42B40000 B3070C51 3F800000 B3026A1A BF3826A6 B33BBD2D BF31D522 BF31D522 00000000 3F3826A6 name=zone text=zone(324, 6, -161.75 | 2, 3, 0, 44, 90)
+token 5 hold opcode=15 hold=1 value=3F800000 zone=0 name=jump text=+jump
+token 6 wait opcode=209 hold=0 value=00000000 zone=0 name=airborne text=airborne()
+token 7 hold opcode=15 hold=0 value=00000000 zone=0 name=jump text=-jump
+token 8 wait opcode=210 hold=0 value=00000000 zone=0 name=ground text=ground()
+token 9 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(4)
+token 10 wait opcode=201 hold=0 value=43FA0000 zone=0 name=waitms text=waitMS(500)
+token 11 function opcode=202 hold=0 value=43700000 zone=0 name=yawspeed text=yawspeed(240)
+token 12 function opcode=203 hold=0 value=42B40000 zone=0 name=pitchspeed text=pitchspeed(90)
+token 13 hold opcode=1 hold=1 value=3F800000 zone=0 name=crouch text=+crouch
+token 14 hold opcode=2 hold=1 value=3F800000 zone=0 name=moveleft text=+moveleft
+token 15 hold opcode=3 hold=1 value=3F800000 zone=0 name=moveright text=+moveright
+token 16 hold opcode=5 hold=1 value=3F800000 zone=0 name=back text=+back
+token 17 hold opcode=6 hold=1 value=3F800000 zone=0 name=walk text=+walk
+token 18 hold opcode=7 hold=1 value=3F800000 zone=0 name=left text=+left
+token 19 hold opcode=8 hold=1 value=3F800000 zone=0 name=right text=+right
+token 20 hold opcode=9 hold=1 value=3F800000 zone=0 name=up text=+up
+token 21 hold opcode=10 hold=1 value=3F800000 zone=0 name=down text=+down
+token 22 hold opcode=11 hold=1 value=3F800000 zone=0 name=leanleft text=+leanleft
+token 23 hold opcode=12 hold=1 value=3F800000 zone=0 name=leanright text=+leanright
+token 24 hold opcode=13 hold=1 value=3F800000 zone=0 name=fire text=+fire
+token 25 hold opcode=14 hold=1 value=3F800000 zone=0 name=zoom text=+zoom
+token 26 pulse opcode=100 hold=0 value=00000000 zone=0 name=inventory text=inventory
+token 27 pulse opcode=101 hold=0 value=00000000 zone=0 name=medkit text=medkit
+token 28 pulse opcode=102 hold=0 value=00000000 zone=0 name=bandage text=bandage
+token 29 pulse opcode=103 hold=0 value=00000000 zone=0 name=sprint text=sprint
+token 30 pulse opcode=104 hold=0 value=00000000 zone=0 name=drop text=drop
+token 31 pulse opcode=105 hold=0 value=00000000 zone=0 name=quicksave text=quicksave
+token 32 pulse opcode=106 hold=0 value=00000000 zone=0 name=quickload text=quickload
+token 33 pulse opcode=107 hold=0 value=00000000 zone=0 name=jump text=jump
+token 34 pulse opcode=108 hold=0 value=00000000 zone=0 name=knife text=knife
+token 35 pulse opcode=109 hold=0 value=00000000 zone=0 name=pistol text=pistol
+token 36 pulse opcode=110 hold=0 value=00000000 zone=0 name=rifle text=rifle
+token 37 pulse opcode=111 hold=0 value=00000000 zone=0 name=nade text=nade
+token 38 pulse opcode=112 hold=0 value=00000000 zone=0 name=binoc text=binoc
+token 39 pulse opcode=113 hold=0 value=00000000 zone=0 name=bolt text=bolt
+token 40 pulse opcode=114 hold=0 value=00000000 zone=0 name=reload text=reload
+token 41 pulse opcode=115 hold=0 value=00000000 zone=0 name=type text=type
+token 42 pulse opcode=116 hold=0 value=00000000 zone=0 name=launcher text=launcher
+token 43 pulse opcode=117 hold=0 value=00000000 zone=0 name=use text=use
+token 44 pulse opcode=118 hold=0 value=00000000 zone=0 name=pause text=pause
+token 45 pulse opcode=119 hold=0 value=00000000 zone=0 name=escape text=escape
+token 46 pulse opcode=120 hold=0 value=00000000 zone=0 name=firemode text=firemode
+token 47 pulse opcode=121 hold=0 value=00000000 zone=0 name=timeaccel text=timeaccel
+token 48 pulse opcode=122 hold=0 value=00000000 zone=0 name=timedeccel text=timedeccel
+token 49 pulse opcode=123 hold=0 value=00000000 zone=0 name=mouse1click text=mouse1click
+token 50 pulse opcode=124 hold=0 value=00000000 zone=0 name=mouse2click text=mouse2click
+token 51 function opcode=206 hold=0 value=41200000 zone=0 name=cursorx text=cursorX(10)
+token 52 function opcode=207 hold=0 value=41A00000 zone=0 name=cursory text=cursorY(20)
+token 53 wait opcode=208 hold=0 value=40400000 zone=0 name=loadingstage text=loadingStage(3)
+cell 0 token=0
+cell 1 token=1
+cell 2 token=2
+cell 3 token=3
+cell 4 token=4
+cell 5 token=5
+cell 6 token=6
+cell 7 token=7
+cell 8 token=8
+cell 9 token=9
+cell 10 token=10
+cell 11 token=11
+cell 12 token=12
+cell 13 token=13
+cell 14 token=14
+cell 15 token=15
+cell 16 token=16
+cell 17 token=17
+cell 18 token=18
+cell 19 token=19
+cell 20 token=20
+cell 21 token=21
+cell 22 token=22
+cell 23 token=23
+cell 24 token=24
+cell 25 token=25
+cell 26 token=26
+cell 27 token=27
+cell 28 token=28
+cell 29 token=29
+cell 30 token=30
+cell 31 token=31
+cell 32 token=32
+cell 33 token=33
+cell 34 token=34
+cell 35 token=35
+cell 36 token=36
+cell 37 token=37
+cell 38 token=38
+cell 39 token=39
+cell 40 token=40
+cell 41 token=41
+cell 42 token=42
+cell 43 token=43
+cell 44 token=44
+cell 45 token=45
+cell 46 token=46
+cell 47 token=47
+cell 48 token=48
+cell 49 token=49
+cell 50 token=50
+cell 51 token=51
+cell 52 token=52
+cell 53 token=53
+# end tokens=54 cells=54

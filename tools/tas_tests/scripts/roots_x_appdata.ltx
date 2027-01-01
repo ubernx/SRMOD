@@ -1,0 +1,11 @@
+; script_roots scenario: installed as <app data>\tas_scripts\roots_x.ltx. The replayer strips
+; only // comments from stats values, so the type reads "level ; note" and the file is
+; rejected with the reason "unknown script_type 'level ; note'".
+
+[script_stats]
+script_type = level ; note
+level_name = l01_escape
+start_zone = zone(0, 0, 0 | 1, 1, 1, 0, 0)
+
+[script_event]
+waitPH(7)

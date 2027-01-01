@@ -1,0 +1,28 @@
+# tas_tokens v1
+token 0 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(4)
+token 1 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(4.0)
+token 2 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(+4)
+token 3 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(4e0)
+token 4 wait opcode=200 hold=0 value=40800000 zone=0 name=waitph text=waitPH(0x4p0)
+token 5 wait opcode=200 hold=0 value=40866666 zone=0 name=waitph text=waitPH(4.2)
+token 6 wait opcode=201 hold=0 value=7F800000 zone=0 name=waitms text=waitMS(inf)
+token 7 wait opcode=201 hold=0 value=7FFFFFFF zone=0 name=waitms text=waitMS(nan)
+token 8 function opcode=204 hold=0 value=80000000 zone=0 name=yaw text=yaw(-0)
+token 9 dropped opcode=0 hold=0 value=00000000 zone=0 name=yaw text=yaw(1,5)
+diagnostic 9 invalid yaw() argument '1,5'
+token 10 dropped opcode=0 hold=0 value=00000000 zone=0 name=yaw text=yaw()
+diagnostic 10 invalid yaw() argument ''
+token 11 wait opcode=208 hold=0 value=40400000 zone=0 name=loadingstage text=loadingStage(2.5)
+token 12 function opcode=202 hold=0 value=C1F00000 zone=0 name=yawspeed text=yawspeed(-30)
+cell 0 token=0
+cell 1 token=1
+cell 2 token=2
+cell 3 token=3
+cell 4 token=4
+cell 5 token=5
+cell 6 token=6
+cell 7 token=7
+cell 8 token=8
+cell 9 token=11
+cell 10 token=12
+# end tokens=13 cells=11

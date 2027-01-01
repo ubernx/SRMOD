@@ -1,0 +1,28 @@
+; A changed text of the checkpoints scenario (tools/tas_scenarios/checkpoints.py, Task 12 of plan
+; 1): tools/tas_tests/scripts/tas_test_base.ltx with one wait late in the script changed (the
+; waitPH(40) of the crouch phase is waitPH(30)). In the editor it is loaded as the new text of the
+; project tas_test_base; outside the editor the harness installs it as the only default script of
+; the save tas_test_base.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++autosprint
++forward
+waitPH(5)
+-forward
+waitPH(35)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(30)
+-crouch
+airborne()
+waitPH(300)
+-forward
+-autosprint

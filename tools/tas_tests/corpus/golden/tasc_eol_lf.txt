@@ -1,0 +1,11 @@
+# tas_dump v1
+file tasc_eol_lf.ltx
+accepted 1
+type extended
+level_key tasceollf
+start_zone 0
+event waitMS(1);+forward;waitMS(2)
+cell 0 201 3F800000
+cell 1 4 3F800000
+cell 2 201 40000000
+# end cells=3 zones=0 console=0

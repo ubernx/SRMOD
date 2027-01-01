@@ -1,0 +1,6 @@
+# tas_tokens v1
+token 0 wait opcode=211 hold=0 value=00000000 zone=1 3F800000 40000000 40400000 3F800000 3F800000 3F800000 00000000 00000000 3F800000 00000000 00000000 00000000 3F800000 80000000 80000000 00000000 3F800000 name=zone text=zone(1,2,3|1,1,1,0,0)
+token 1 console opcode=300 hold=0 value=00000000 zone=0 name= text=tas_strafebot 1
+cell 0 token=0
+cell 1 token=1
+# end tokens=2 cells=2

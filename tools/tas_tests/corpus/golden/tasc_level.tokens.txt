@@ -1,0 +1,6 @@
+# tas_tokens v1
+token 0 hold opcode=4 hold=1 value=3F800000 zone=0 name=forward text=+forward
+token 1 wait opcode=201 hold=0 value=41200000 zone=0 name=waitms text=waitMS(10)
+cell 0 token=0
+cell 1 token=1
+# end tokens=2 cells=2

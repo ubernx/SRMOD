@@ -1,0 +1,16 @@
+# tas_dump v1
+file tasc_comments.ltx
+accepted 1
+type extended
+level_key tasccomments
+start_zone 0
+event waitMS(1);waitMS(2);[script_event] ; c;waitMS(3);waitMS(4)
+cell 0 201 3F800000
+cell 1 201 40000000
+cell 2 300 00000000
+cell 3 300 3F800000
+cell 4 201 40400000
+cell 5 201 40800000
+console 0 [script_event]
+console 1 c
+# end cells=6 zones=0 console=2

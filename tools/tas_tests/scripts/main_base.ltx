@@ -1,0 +1,41 @@
+; Script of the lockstep baseline scenario (python tools/tas_harness.py baseline). The harness
+; installs this file as gamedata\config\main.ltx of the game copy, so it is the default
+; script that autostarts after every load of the save tas_test_cnpp, the harness's copy of
+; the user's cnpptower save. The actor sprints forward on the pipe, jumps once, lands,
+; crouches for a while, runs off the edge and falls. The trace is armed by the test file
+; tools\tas_tests\baseline.txt, not here: it begins with the script and is closed when the
+; script stops.
+;
+; The actor moves from the first tick of the script on, because the first ticks after a
+; load are what the early autostart (tas_replayer_level_scripts_early 1) has to get right.
+; It then stops for a moment before the run-up, for two reasons. With the early autostart
+; the script starts on the second tick after the load, the actor touches the ground on
+; that tick, and the game refuses a jump for 0.3 s after a ground contact. And the pipe
+; ends 7.1 m in front of the actor while a jump from a full sprint is 7 m long: the jump
+; has to come early in the run-up, so that it lands 2.3 m further on and leaves room for
+; the crouch phase.
+; Below the edge there is nothing: the actor falls out of the level, where the physics
+; switches its body off and never reports ground again. The fall is therefore ended by a
+; step count, 3 seconds after the edge, and not by ground().
+
+[script_stats]
+script_type = default
+
+[script_event]
++autosprint
++forward
+waitPH(5)
+-forward
+waitPH(35)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(40)
+-crouch
+airborne()
+waitPH(300)
+-forward
+-autosprint

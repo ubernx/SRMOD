@@ -1,0 +1,22 @@
+@log baseline begin
+tas_replayer 1
+tas_replayer_level_scripts 0
+tas_replayer_saveloaded_default 1
+tas_lockstep 0
+tas_lockstep_auto 1
+tas_strafebot 0
+@wait_menu
+tas_trace base_full
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+@wait_script
+@wait_frames 5
+tas_trace base_quick1
+load tas_test_cnpp
+@wait_script
+@wait_frames 5
+tas_trace base_quick2
+load tas_test_cnpp
+@wait_script
+@log baseline end
+@flush
+quit

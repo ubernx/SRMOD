@@ -1,0 +1,55 @@
+; Template of the srm_timer_lockstep scenario (plan 2026-11-19-srm-timer-sync, 5.3). The
+; scenario keeps the blocks it needs (srm_timer_common.select_blocks): "main" and "last"
+; always, "other" when the save tas_test_other was installed, "pause" unless the environment
+; variable SRM_TIMER_NO_PAUSE_CHECK is 1. Block marks and comments are dropped.
+;; block main
+@timeout 300
+@wait_menu
+srm_timer_dump menu
+start server(tas_test_srm/single/alife/load) client(localhost)
+@wait_script
+@wait_frames 2
+srm_timer_dump after1
+@wait_frames 30
+srm_timer_dump legacy1
+load tas_test_srm
+@wait_script
+@wait_frames 2
+srm_timer_dump after2
+tas_lockstep_realtime 0
+load tas_test_srm
+@wait_script
+@wait_frames 2
+srm_timer_dump after3
+tas_lockstep_realtime 1
+;; block other
+load tas_test_other
+@wait_script
+@wait_frames 2
+srm_timer_dump after4
+load tas_test_srm
+@wait_script
+@wait_frames 2
+srm_timer_dump after5
+;; block pause
+tas_lockstep 1
+@wait_frames 5
+srm_timer_dump p0
+main_menu on
+@wait_ms 500
+srm_timer_dump p1
+@wait_ms 500
+srm_timer_dump p2
+main_menu off
+tas_lockstep 0
+;; block last
+tas_replayer_saveloaded_default 0
+disconnect
+@wait_menu
+timer_reset
+srm_timer_dump menu2
+start server(tas_test_srm/single/alife/load) client(localhost)
+@wait_level
+srm_timer_dump unlock
+@flush
+quit

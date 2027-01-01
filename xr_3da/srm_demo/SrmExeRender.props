@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Exe sources of the srm demo system, area "Render": the virtual back buffer, read-back, passes, the job and its sinks (P30a, P30b, P31, P34).
+       Imported by XR_3DA.vcxproj (design 2026-12-14-srm-demos, C.1): a package adds its exe sources here and never
+       edits the project file. One ClCompile per file, with a path from this folder, for example
+
+         <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmExample.cpp" />
+
+       An engine-typed file (it includes "stdafx.h" first) uses the project's precompiled header and needs nothing
+       more. A pure file (standard library only) needs
+
+           <PrecompiledHeader>NotUsing</PrecompiledHeader>
+           <LanguageStandard>stdcpp17</LanguageStandard>
+
+       inside its ClCompile element. Object files go to one folder: a new file needs a name no other source of the
+       exe has. -->
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmVirtualBB.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmReadback.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmVbbTest.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmTga.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmPassContext.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmFramePass.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmAccum.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmPack.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmColour.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmEncClient.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmJob.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmSinkSeq.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmSinkEnc.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <!-- FloatToS16, MixSamplesUpTo and the WAV writer: xrSound exports none of them. -->
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\xrSound\SrmMixer.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+  </ItemGroup>
+</Project>

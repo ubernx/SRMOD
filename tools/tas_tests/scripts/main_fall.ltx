@@ -1,0 +1,22 @@
+; Script of the determinism scenario (python tools/tas_harness.py determinism). The harness
+; installs this file as gamedata\config\main.ltx of the game copy, so it is the default
+; script that autostarts after every load of the save tas_test_cnpp. The test files
+; tools\tas_tests\determinism.txt and determinism_auto.txt move the actor straight up as soon
+; as the script has started; the actor falls back onto the pipe and takes fall damage.
+; The script walks 30 steps, waits for the fall and the landing (a fall of 6 m lasts about
+; 1.1 s, 55 steps; the game refuses a jump for 0.3 s, 15 steps, after a ground contact), then
+; jumps once and ends 5 steps after the jump key was pressed. A jump costs power and the power
+; comes back over the following second, so at the script's end power is below 1.0.
+
+[script_stats]
+script_type = default
+
+[script_event]
++forward
+waitPH(30)
+-forward
+waitPH(80)
++jump
+waitPH(2)
+-jump
+waitPH(3)

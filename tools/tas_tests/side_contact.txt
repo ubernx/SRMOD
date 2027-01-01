@@ -1,0 +1,28 @@
+@log side_contact begin
+tas_replayer 1
+tas_replayer_level_scripts 1
+tas_replayer_saveloaded_default 0
+tas_lockstep 0
+tas_lockstep_auto 1
+tas_strafebot 1
+@wait_menu
+tas_editor_dev sidecontact 1
+tas_editor_dev sidecontact_poison -1 -1
+tas_trace side_t0
+start server(tas_test_bar/single/alife/load) client(localhost)
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+@wait_frames 5
+tas_editor_dev sidecontact_poison 300 400
+tas_trace side_t1
+load tas_test_bar
+@wait_script_start
+@wait_frames 2000
+tas_replayer_stop
+@log bar script stopped
+tas_editor_dev sidecontact_poison -1 -1
+@log side_contact end
+@flush
+quit

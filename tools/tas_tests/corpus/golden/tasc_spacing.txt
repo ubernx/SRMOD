@@ -1,0 +1,19 @@
+# tas_dump v1
+file tasc_spacing.ltx
+accepted 1
+type extended
+level_key tascspacing
+start_zone 0
+event + forward;waitMS (5);waitMS(5)x;jump;use;drop;waitMS(6);;waitPH(1);;waitPH(2);-forward;waitMS(7)
+cell 0 4 3F800000
+cell 1 201 40A00000
+cell 2 201 40A00000
+cell 3 107 00000000
+cell 4 117 00000000
+cell 5 104 00000000
+cell 6 201 40C00000
+cell 7 200 3F800000
+cell 8 200 40000000
+cell 9 4 00000000
+cell 10 201 40E00000
+# end cells=11 zones=0 console=0

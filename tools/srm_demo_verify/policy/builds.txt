@@ -1,0 +1,5 @@
+# Keys of the srm demo verifier (spec F.5, F.8). One entry per line:
+#   root <public key, 128 hex digits>
+#   release <name> <public key, 128 hex digits> [revoked]
+# The root key signs the release certificates; its private half never enters the repository. No release exists yet,
+# so every take is a developer build until this file names keys.

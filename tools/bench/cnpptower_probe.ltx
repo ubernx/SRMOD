@@ -1,0 +1,18 @@
+; Probe run of the unattended strafebot benchmark (tools\strafebot_bench.ps1 -Mode probe).
+; The harness writes this file as gamedata\config\main.ltx of its staging root (the game
+; install is never written), so it is appended to the autostart program after the
+; cnpptower save has loaded. The actor sprints forward off the pipe without jumping; the
+; trace tas_trace_probe.txt shows at which tick the edge comes, how long the void fall
+; lasts and how it ends (a landing or the boundary disable).
+
+[script_stats]
+script_type = default
+
+[script_event]
+tas_trace probe
++autosprint
++forward
+airborne()
+ground()
+tas_trace_stop
+quit

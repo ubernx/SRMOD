@@ -1,0 +1,12 @@
+; The project of the sim_stall scenario (tools/tas_scenarios/sim_stall.py): a zone wait the actor
+; never reaches, so the session's simulation ends at a stall horizon.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++forward
+waitPH(20)
+zone(0, 1000, 0 | 1, 1, 1, 0, 0)
+-forward

@@ -1,0 +1,457 @@
+# Hook manifest of the srm demo system (spec C.6 rule 3, hook list D.2).
+# Checked by: python tools/srm_demo_tas_free_check.py
+#
+# One entry per hook line in an engine file outside the feature folders:
+#
+#   file | anchor text | function[, function ...]
+#
+# file         path from the root of the checkout, with forward slashes
+# anchor text  the hook line itself or a part of it, from one line of the file. It must occur exactly once in the
+#              file. Runs of blanks and tabs count as one blank; "|" is allowed. Two equal hook lines in one file
+#              are told apart by a trailing comment that is part of the anchor.
+# function     every demo name on that line, as code and not in a comment. A hook without such a name can be listed
+#              too, with any name of its line.
+#
+# Demo names are SRM<capital letter>* (SRMDemoOnPause, SRMDraw2DFrameEnd, SRMExclusiveSet), g_srm_*, g_pFSLedgerHook,
+# srm_peek, srm_get_state, srm_host_frame, srm_particle_exists, srm_light_update and SSrmSkelAccess. A new hook with another name has to be added to
+# HOOK_START in the check script.
+#
+# Every use of a demo name in xr_3da, xrCore, xrSound and xrCDB needs an entry; a hook of three lines needs
+# three. Not needed: feature folders, xr_3da/tests, #include lines, and the older names g_srm_timer*,
+# g_srm_speedometer*, g_srm_show_position*, g_srm_change_level_*, g_srm_active_tutorial_name, g_srm_load_redraw.
+# Lines that start with "#" and empty lines are skipped.
+#
+# Example:
+#   xr_3da/device.cpp | SRMDemoOnPause(bOn, bTimer, bSound, reason); | SRMDemoOnPause
+
+# --- P16
+# Hook 29 (P16): the emitter walk of the sound core and the rewind count.
+xrSound/SoundRender_Core_Processor.cpp | ISrmSoundSink* const srm_sink = g_srm_snd_sink; | g_srm_snd_sink
+xrSound/SoundRender_Core_Processor.cpp | SRMSoundWalkBegin (srm_sink, s_emitters_u, Timer_Value, m_iPauseCounter); | SRMSoundWalkBegin
+xrSound/SoundRender_Core_Processor.cpp | SRMSoundWalkGone (srm_sink, pEmitter); | SRMSoundWalkGone
+xrSound/SoundRender_Core_Processor.cpp | SRMSoundWalkSeen (srm_sink, pEmitter, Timer_Value); | SRMSoundWalkSeen
+xrSound/SoundRender_Core_Processor.cpp | SRMSoundWalkEnd (srm_sink); | SRMSoundWalkEnd
+xrSound/SoundRender_Emitter.h | SRMSndVoice srm_voice; | SRMSndVoice
+xrSound/SoundRender_Emitter_StartStop.cpp | if (g_srm_snd_sink) srm_voice.rewinds++; | g_srm_snd_sink
+
+# --- P32
+# The preview source of the demo player goes before the sound device does.
+xrSound/SoundRender_CoreA.cpp | SRMPreviewOutClose (); | SRMPreviewOutClose
+
+# --- P08
+# The exe and xrCore hooks of the recorder: rows 1 to 12, 14, 20, 21, 30 to 32, 35, 37, 38 and the exe parts of 23
+# and 24 (design D.2), the declarations and definitions of the hook globals they need, and the TAS pushes of row 35.
+xrCore/LocatorAPI.cpp | XRCORE_API void (*g_srm_fs_open_hook)(LPCSTR, u32, u32, u32, u32, u32, const void*, u32) = 0; // LocatorAPI.h | g_srm_fs_open_hook
+xrCore/LocatorAPI.cpp | if (g_srm_fs_open_hook) { const void* srm_data; u32 srm_size; srm_reader_bytes(R, srm_data, srm_size); g_srm_fs_open_hook(fname, desc->vfs, desc->ptr, desc->size_real, desc->size_compressed, desc->modif, srm_data, srm_size); } // srm demo hook 20 | g_srm_fs_open_hook
+xrCore/LocatorAPI.h | extern XRCORE_API void (*g_srm_fs_open_hook)(LPCSTR name, u32 vfs, u32 ptr, u32 size_real, u32 size_compressed, u32 modif, const void* data, u32 data_size); | g_srm_fs_open_hook
+xrCore/_random.h | IC s32 srm_peek () const { return holdrand; } // the word, without a draw (srm demos, D.2 row 31) | srm_peek
+xrCore/xrDebug.h | extern XRCORE_API void (*g_srm_fatal_hook)(); | g_srm_fatal_hook
+xrCore/xrDebugNew.cpp | XRCORE_API void (*g_srm_fatal_hook)() = 0; // xrDebug.h | g_srm_fatal_hook
+xrCore/xrDebugNew.cpp | if (g_srm_fatal_hook) g_srm_fatal_hook(); // srm demo hook 38: aborted after the dialog | g_srm_fatal_hook
+xrCore/xrDebugNew.cpp | if (g_srm_fatal_hook) g_srm_fatal_hook(); // srm demo hook 38: the fatal path that does not return | g_srm_fatal_hook
+xr_3da/Device_destroy.cpp | if (g_srm_demo_on) SRMDemoOnVidMode(); // srm demo hook 37: VIDMODE and a key group | SRMDemoOnVidMode, g_srm_demo_on
+xr_3da/GameFont.cpp | g_srm_draw2d->Text(this, RCache.get_ActiveTexture(0), strings[q].x, strings[q].y, strings[q].height, g_current_font_scale.x, strings[q].c, strings[q].align, strings[q].string); | g_srm_draw2d
+xr_3da/LoadScreenPump.cpp | if (g_srm_demo_on) SRMDemoOnPresent(2); // srm demo hook 6b: a loading frame of the pump | SRMDemoOnPresent, g_srm_demo_on
+xr_3da/Render.h | virtual void srm_get_state (SSrmLightState& out) const = 0; // srm demo hook 30: the light poll | srm_get_state
+xr_3da/Shader.cpp | SRMDemoOnShaderCreate (_get(), s_shader); // srm demo hook 32: blender of the shader (by name) | SRMDemoOnShaderCreate
+xr_3da/Shader.cpp | SRMDemoOnShaderCreate (_get(), s_shader); // srm demo hook 32: blender of the shader (by object) | SRMDemoOnShaderCreate
+xr_3da/SkeletonAnimated.h | friend struct SSrmSkelAccess; // srm demos: reads and writes the blends (design 2026-12-14-srm-demos, D.2 row 31) | SSrmSkelAccess
+xr_3da/SkeletonCustom.h | friend struct SSrmSkelAccess; // srm demos: reads the pose parts (design 2026-12-14-srm-demos, D.2 row 31) | SSrmSkelAccess
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on && ev.code == SRM_HR_CONFIRM) SrmTimerEvent(SRM_TIMER_IGT_SETBACK); // srm demo hook 14: IGT set back | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SrmTimerEvent(SRM_TIMER_UNDO); // srm demo hook 14: undo | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on && was_running) SrmTimerEvent(SRM_TIMER_FINISH); // srm demo hook 14: finish | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SrmTimerEvent(SRM_TIMER_START); // srm demo hook 14: start | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SrmTimerEvent(state == eSplitSkipped ? SRM_TIMER_SKIP : SRM_TIMER_SPLIT); // srm demo hook 14: split | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | SRMDemoOnTimer(kind, facts); | SRMDemoOnTimer
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SpeedrunTimerGetFacts(srm_facts); // srm demo hook 14: before the reset | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SRMDemoOnTimer(SRM_TIMER_RESET, srm_facts); // srm demo hook 14: reset | SRMDemoOnTimer, g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SpeedrunTimerGetFacts(srm_facts); // srm demo hook 14: before the reload | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) SRMDemoOnTimer(SRM_TIMER_RELOAD_CONFIG, srm_facts); // srm demo hook 14: configuration reload | SRMDemoOnTimer, g_srm_demo_on
+xr_3da/Stats.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: statistics and other overlays | g_srm_draw2d
+xr_3da/Stats.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(12); // srm demo hook 24: speedometer | g_srm_draw2d
+xr_3da/Stats.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(13); // srm demo hook 24: position | g_srm_draw2d
+xr_3da/Stats.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(11); // srm demo hook 24: timer | g_srm_draw2d
+xr_3da/Stats.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: the overlays after the timer | g_srm_draw2d
+xr_3da/Strafebot.cpp | if (o.write_yaw) SRMDemoNoteFeature(SRMD_FEATURE_STRAFEBOT, 0); // a demo says that the strafebot steered (srm demos, R7) | SRMD_FEATURE_STRAFEBOT, SRMDemoNoteFeature
+xr_3da/TASEditorHost.cpp | SRMDemoNoteFeature (SRMD_FEATURE_EDITOR_SESSION, 0); | SRMD_FEATURE_EDITOR_SESSION, SRMDemoNoteFeature
+xr_3da/TASEditorHost.cpp | s_srm_hold = SRMDemoExclusiveSet("tas_editor") != FALSE; | SRMDemoExclusiveSet
+xr_3da/TASEditorHost.cpp | LPCSTR owner = SRMDemoExclusiveOwner(); | SRMDemoExclusiveOwner
+xr_3da/TASEditorHost.cpp | SRMDemoExclusiveSet (NULL); | SRMDemoExclusiveSet
+xr_3da/TASEditorHost.cpp | LPCSTR srm_owner = SRMDemoExclusiveOwner(); | SRMDemoExclusiveOwner
+xr_3da/TASReplayer.cpp | SRMDemoNoteFeature(SRMD_FEATURE_REPLAYER, program_name); // a demo says that the replayer ran (srm demos, R7) | SRMD_FEATURE_REPLAYER, SRMDemoNoteFeature
+xr_3da/XR_IOConsole.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(15); // srm demo hook 24: console | g_srm_draw2d
+xr_3da/XR_IOConsole.cpp | if (g_srm_draw2d) g_srm_draw2d->Quad(NULL, NULL, Frect().set(float(R.x1),float(R.y1),float(R.x2),float(R.y2)), Frect().set(0.f,0.f,0.f,0.f), D3DCOLOR_XRGB(32,32,32)); | g_srm_draw2d
+xr_3da/XR_IOConsole.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: what follows the console is another overlay | g_srm_draw2d
+xr_3da/XR_IOConsole.cpp | const u32 srm_origin = SRMDemoConsoleOrigin(0); // srm demo hook 10: typed in the console | SRMDemoConsoleOrigin
+xr_3da/XR_IOConsole.cpp | SRMDemoConsoleOrigin (srm_origin); // srm demo hook 10: end of the typed line | SRMDemoConsoleOrigin
+xr_3da/XR_IOConsole.cpp | if (g_srm_demo_on) SRMDemoOnConsole(C.Name(), last_word, C.bEnabled, s_console_depth); // srm demo hook 10: before it runs | SRMDemoOnConsole, g_srm_demo_on
+xr_3da/XR_IOConsole.cpp | const u32 srm_origin = SRMDemoConsoleOrigin(2); // srm demo hook 10: a configuration file | SRMDemoConsoleOrigin
+xr_3da/XR_IOConsole.cpp | SRMDemoConsoleOrigin (srm_origin); // srm demo hook 10: end of the configuration file | SRMDemoConsoleOrigin
+xr_3da/Xr_input.cpp | if (g_srm_demo_on) SRMDemoOnDeviceData(0, od, sizeof(od[0]), SUCCEEDED(hr) ? dwElements : 0, hr); // srm demo hook 11: keyboard records before any injection; a failed read left od unwritten | SRMDemoOnDeviceData, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (dwElements > tas_dev_elements) SRMDemoNoteFeature(SRMD_FEATURE_SYNTHETIC_INPUT, 0); // a demo says that keys were injected (keyboard) | SRMD_FEATURE_SYNTHETIC_INPUT, SRMDemoNoteFeature
+xr_3da/Xr_input.cpp | if (g_srm_demo_on && deliver_key(key)) SRMDemoOnInputDelivered(KBState[key] ? 0 : 1, key, 0, 0); // srm demo hook 12: key press or release | SRMDemoOnInputDelivered, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (g_srm_demo_on) for (u32 i = 0; i < COUNT_KB_BUTTONS; i++) if (KBState[i] && deliver_key(i)) SRMDemoOnInputDelivered(2, i, 0, 0); // srm demo hook 12: key hold | SRMDemoOnInputDelivered, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (g_srm_demo_on) SRMDemoOnDeviceData(1, od, sizeof(od[0]), SUCCEEDED(hr) ? dwElements : 0, hr); // srm demo hook 11: mouse records before any injection; a failed read left od unwritten | SRMDemoOnDeviceData, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (dwElements > tas_dev_elements) SRMDemoNoteFeature(SRMD_FEATURE_SYNTHETIC_INPUT, 0); // a demo says that keys were injected (mouse) | SRMD_FEATURE_SYNTHETIC_INPUT, SRMDemoNoteFeature
+xr_3da/Xr_input.cpp | if (g_srm_demo_on && !tas_blocked() && od[i].dwOfs >= DIMOFS_BUTTON0 && od[i].dwOfs <= DIMOFS_BUTTON2) SRMDemoOnInputDelivered((od[i].dwData & 0x80) ? 3 : 4, od[i].dwOfs - DIMOFS_BUTTON0, 0, 0); // srm demo hook 12: mouse button | SRMDemoOnInputDelivered, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (g_srm_demo_on && !tas_blocked()) for (u32 b = 0; b < 3; b++) if (mouseState[b] && mouse_prev[b]) SRMDemoOnInputDelivered(5, b, 0, 0); // srm demo hook 12: mouse hold | SRMDemoOnInputDelivered, g_srm_demo_on
+xr_3da/Xr_input.cpp | if (g_srm_demo_on && !tas_blocked()) { if (offs[0] || offs[1]) SRMDemoOnInputDelivered(6, 0, offs[0], offs[1]); if (offs[2]) SRMDemoOnInputDelivered(7, 0, offs[2], 0); } // srm demo hook 12: move, wheel | SRMDemoOnInputDelivered, g_srm_demo_on
+xr_3da/device.cpp | BOOL g_srm_in_load_draw = FALSE; | g_srm_in_load_draw
+xr_3da/device.cpp | if (g_srm_demo_on || g_srm_consent_notice) SRMDemoOnPresent(g_srm_in_load_draw ? 1 : 0); // srm demo hook 6a: closes the 2D list of this frame | SRMDemoOnPresent, g_srm_demo_on, g_srm_consent_notice, g_srm_in_load_draw
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnRenderCamera(); // srm demo hook 5: the camera rendered next | SRMDemoOnRenderCamera, g_srm_demo_on
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnLoadStep(); // srm demo hook 2: one LOADSTEP per loading iteration | SRMDemoOnLoadStep, g_srm_demo_on
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnSamplePoint(); | SRMDemoOnSamplePoint, g_srm_demo_on
+xr_3da/device.cpp | SRMDemoNoteFeature (SRMD_FEATURE_LOCKSTEP, 0); // a demo says that lockstep ran (design 2026-12-14-srm-demos, R7) | SRMD_FEATURE_LOCKSTEP, SRMDemoNoteFeature
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnFrameMove(srm_measured, srm_branch); // srm demo hook 3: FRAME record of this frame | SRMDemoOnFrameMove, g_srm_demo_on
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnPause(bOn, bTimer, bSound, reason); // srm demo hook 7 | SRMDemoOnPause, g_srm_demo_on
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnFocus(bActive); // srm demo hook 8 | SRMDemoOnFocus, g_srm_demo_on
+xr_3da/x_ray.cpp | SRMDemoStartup ( ); | SRMDemoStartup
+xr_3da/x_ray.cpp | g_srm_fs_open_hook = SRMDemoOnFileOpen; | SRMDemoOnFileOpen, g_srm_fs_open_hook
+xr_3da/x_ray.cpp | g_srm_fatal_hook = SRMDemoOnFatal; | SRMDemoOnFatal, g_srm_fatal_hook
+xr_3da/x_ray.cpp | g_srm_fatal_hook = NULL; | g_srm_fatal_hook
+xr_3da/x_ray.cpp | SRMDemoShutdown ( ); | SRMDemoShutdown
+xr_3da/x_ray.cpp | g_srm_fs_open_hook = NULL; | g_srm_fs_open_hook
+xr_3da/x_ray.cpp | if (g_srm_demo_on) SRMDemoOnKernel(0, NULL, NULL); // srm demo hook 9: quit | SRMDemoOnKernel, g_srm_demo_on
+xr_3da/x_ray.cpp | if (g_srm_demo_on) SRMDemoOnKernel(1, op_server, op_client); // srm demo hook 9: start, a new load epoch | SRMDemoOnKernel, g_srm_demo_on
+xr_3da/x_ray.cpp | if (g_srm_demo_on) SRMDemoOnKernel(2, NULL, NULL); // srm demo hook 9: disconnect | SRMDemoOnKernel, g_srm_demo_on
+xr_3da/x_ray.cpp | g_srm_in_load_draw = TRUE; // srm demo hook 6: this present is a loading frame | g_srm_in_load_draw
+xr_3da/x_ray.cpp | g_srm_in_load_draw = FALSE; // srm demo hook 6: end of the loading frame | g_srm_in_load_draw
+xr_3da/x_ray.cpp | g_srm_draw2d->Tris (shader, texture, tris, n); // srm demo hook 23: progress bar triangles | g_srm_draw2d
+xr_3da/x_ray.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(14); // srm demo hook 24: loading screen | g_srm_draw2d
+xr_3da/x_ray.cpp | if (g_srm_draw2d) g_srm_draw2d->Quad(sh_progress._get(), T, back_coords, back_text_coords, C); // srm demo hook 23: loading picture | g_srm_draw2d
+xr_3da/x_ray.cpp | if (g_srm_draw2d) srm_load_strip(sh_progress._get(), T, _pv, 2*(v_cnt+1)); // srm demo hook 23: progress bar | g_srm_draw2d
+xr_3da/x_ray.cpp | if (!g_srm_frame_host && pFontSystem && (SpeedometerEnabled() | g_srm_frame_host
+xr_3da/device.cpp | if (!g_srm_in_load_draw) | g_srm_in_load_draw
+xr_3da/xrGame/GamePersistent.cpp | return g_srm_menu_pass || MainMenu()->OnRenderPPUI_query(); | g_srm_menu_pass
+xr_3da/xrGame/GamePersistent.cpp | if (g_srm_menu_pass) // recorded menu colour | g_srm_menu_pass
+xr_3da/xrGame/GamePersistent.cpp | return g_srm_menu_pass->Colour(); | g_srm_menu_pass
+xr_3da/xrGame/GamePersistent.cpp | if (g_srm_menu_pass) // recorded menu distortion | g_srm_menu_pass
+xr_3da/xrGame/GamePersistent.cpp | return g_srm_menu_pass->Distortion(); | g_srm_menu_pass
+xr_3da/xrRender_R1/FStaticRender.cpp | if (g_srm_menu_pass) { | g_srm_menu_pass
+xr_3da/x_ray.cpp | if (g_srm_draw2d) g_srm_draw2d->Quad(hLevelLogo._get(), RCache.get_ActiveTexture(0), r, Frect().set(0.f,0.f,1.f,1.f), C); // srm demo hook 23: level picture | g_srm_draw2d
+xr_3da/x_ray.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(11); // srm demo hook 24: timer overlays drawn last | g_srm_draw2d
+xr_3da/xrGame/tas_editor/TasEdSavestate.cpp | SRMDemoNoteFeature (SRMD_FEATURE_SAVESTATE, 0); // a demo says that a savestate was loaded (srm demos, R7) | SRMD_FEATURE_SAVESTATE, SRMDemoNoteFeature
+xr_3da/xrGame/tas_editor/TasEdWorld.cpp | if (frozen) SRMDemoNoteFeature (SRMD_FEATURE_PREDICTION, 0); // a demo says that the frozen world ran (srm demos, R7) | SRMD_FEATURE_PREDICTION, SRMDemoNoteFeature
+xr_3da/xrRender_R1/light.cpp | void light::srm_get_state (SSrmLightState& out) const | srm_get_state
+xr_3da/xrRender_R1/light.h | virtual void srm_get_state (SSrmLightState& out) const; // srm demo hook 30 | srm_get_state
+xr_3da/xrRender_R2/light.cpp | void light::srm_get_state (SSrmLightState& out) const | srm_get_state
+xr_3da/xrRender_R2/light.h | virtual void srm_get_state (SSrmLightState& out) const; // srm demo hook 30 | srm_get_state
+xr_3da/xr_ioc_cmd.cpp | extern void SRMDemoRegisterCommands(); | SRMDemoRegisterCommands
+xr_3da/xr_ioc_cmd.cpp | SRMDemoRegisterCommands(); // srm demo commands | SRMDemoRegisterCommands
+
+# --- P17
+
+# --- P19b
+# The hooks of xrGame (rows 13, 15 to 19, 22, 25 to 28, 33, 34, 36 and the xrGame parts of 10, 23, 24), row 39 and the
+# capture's registration. Rows 25 to 28 and 39 go through the wrappers of SRMDemoFx.h (report P20), rows 22 and 23
+# through those of cap/SrmCap2D.h. GameFont: every text keeps the group it was written in (g_srm_text_tag); hook 21 moved
+# here from the list of P08. ParticleCustom: the place of an effect that lives before the recording (report P20, B7).
+xr_3da/GameFont.cpp | if (g_srm_draw2d) { | g_srm_draw2d
+xr_3da/GameFont.cpp | g_srm_draw2d->TextTag(strings[q].srm_tag); // srm demo: the group it was written in, and the mask of an edit control | g_srm_draw2d
+xr_3da/GameFont.cpp | g_srm_draw2d->TextTag(0); // srm demo: the group in force again | g_srm_draw2d
+xr_3da/GameFont.cpp | rs.srm_tag =g_srm_text_tag; // srm demo: OutI | g_srm_text_tag
+xr_3da/GameFont.cpp | rs.srm_tag =g_srm_text_tag; // srm demo: one text of Out | g_srm_text_tag
+xr_3da/GameFont.cpp | rs.srm_tag =g_srm_text_tag; // srm demo: OutNext | g_srm_text_tag
+xr_3da/GameFont.cpp | rs.srm_tag =g_srm_text_tag; // srm demo: OutPrev | g_srm_text_tag
+xr_3da/ParticleCustom.h | virtual BOOL SRMParticleParent (Fmatrix& m) const =0; | SRMParticleParent
+xr_3da/thunderbolt.cpp | if (g_srm_demo_on) SRMDemoFxBolt(u32(std::find(collection[id]->palette.begin(), collection[id]->palette.end(), current) - collection[id]->palette.begin()), current_xform, life_time); | SRMDemoFxBolt, g_srm_demo_on
+xr_3da/xrGame/Actor.cpp | if (g_srm_demo_on) SRMDemoActorHit(this, 0.f, HDS.who); // srm demo hook 28: hit of an invulnerable actor | SRMDemoActorHit, g_srm_demo_on
+xr_3da/xrGame/Actor.cpp | if (g_srm_demo_on) SRMDemoActorHit(this, hit_power, HDS.who); // srm demo hook 28: hit | SRMDemoActorHit, g_srm_demo_on
+xr_3da/xrGame/Actor.cpp | if (g_srm_demo_on) SRMDemoActorDeath(this); // srm demo hook 28: death | SRMDemoActorDeath, g_srm_demo_on
+xr_3da/xrGame/Actor.cpp | if (g_srm_demo_on) SRMDemoOnTeleport(m.c); // srm demo hook 18 | SRMDemoOnTeleport, g_srm_demo_on
+xr_3da/xrGame/ActorInput.cpp | if (g_srm_demo_on) SRMDemoOnMouseLook(dx, dy, scale, ((psMouseInvert.test(1))?-1:1)*scale*3.f/4.f, srm_yaw, srm_pitch, C->yaw, C->pitch); // srm demo hook 34 | SRMDemoOnMouseLook, g_srm_demo_on
+xr_3da/xrGame/GamePersistent.cpp | SRMDemoOnQuickLoad (saved_name); // srm demo hook 15: before the objects of the old world go | SRMDemoOnQuickLoad
+xr_3da/xrGame/GamePersistent.cpp | SRMDemoOnLoadTitle (str); // srm demo hook 15: title | SRMDemoOnLoadTitle
+xr_3da/xrGame/GamePersistent.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(11); // srm demo hook 24: the timer overlays of a title | g_srm_draw2d
+xr_3da/xrGame/GamePersistent.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: behind the chain code, which leaves group 11 | g_srm_draw2d
+xr_3da/xrGame/HUDCrosshair.cpp | if (g_srm_draw2d) SRMDemo2DCross(hShader, center, x_min, x_max, cross_color); // srm demo hook 23: crosshair | SRMDemo2DCross, g_srm_draw2d
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(5); // srm demo hook 24: hit marks | g_srm_draw2d
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(1); // srm demo hook 24: main HUD | g_srm_draw2d
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(1); // srm demo hook 24: texts; each keeps the group it was written in | g_srm_draw2d
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(3); // srm demo hook 24: crosshair | g_srm_draw2d
+xr_3da/xrGame/HUDManager.cpp | g_srm_text_tag = 3; // srm demo: its name text is drawn by the next frame, which may be logged when this one is not | g_srm_text_tag
+xr_3da/xrGame/HUDManager.cpp | g_srm_text_tag = 0; // srm demo: no group of its own again | g_srm_text_tag
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: behind the HUD | g_srm_draw2d
+xr_3da/xrGame/HUDTarget.cpp | if (g_srm_draw2d) g_srm_draw2d->Quad(hShader._get(), RCache.get_ActiveTexture(0), Frect().set(cx-size_x+.5f,cy-size_y+.5f,cx+size_x+.5f,cy+size_y+.5f), Frect().set(0.f,0.f,1.f,1.f), C); | g_srm_draw2d
+xr_3da/xrGame/Inventory.cpp | if (g_srm_demo_on) SRMDemoActorItem(this, pObj, FALSE); // srm demo hook 28: take | SRMDemoActorItem, g_srm_demo_on
+xr_3da/xrGame/Inventory.cpp | if (g_srm_demo_on) SRMDemoActorItem(this, pObj, TRUE); // srm demo hook 28: drop | SRMDemoActorItem, g_srm_demo_on
+xr_3da/xrGame/Inventory.cpp | if (g_srm_demo_on) SRMDemoActorUse(this, &pIItem->object()); // srm demo hook 28: use | SRMDemoActorUse, g_srm_demo_on
+xr_3da/xrGame/Level_Bullet_Manager.cpp | if (g_srm_demo_on) SRMDemoFxBullet(SRMD_FXB_ADD, bullet, m_Bullets.size()-1, m_Bullets.size()); // srm demo hook 27: added | SRMD_FXB_ADD, SRMDemoFxBullet, g_srm_demo_on
+xr_3da/xrGame/Level_Bullet_Manager.cpp | if (g_srm_demo_on) SRMDemoFxBullet(SRMD_FXB_REMOVE, E.bullet, E.tgt_material, m_Bullets.size()); // srm demo hook 27: removed | SRMD_FXB_REMOVE, SRMDemoFxBullet, g_srm_demo_on
+xr_3da/xrGame/Level_bullet_manager_firetrace.cpp | if (g_srm_demo_on) SRMDemoFxWallmark(*pWallmarkShader, vEnd, bullet->wallmark_size, pTri); // srm demo hook 26: bullet hole | SRMDemoFxWallmark, g_srm_demo_on
+xr_3da/xrGame/Level_input.cpp | if (g_srm_demo_on) SRMDemoOnLevelInput(4, 0, 0, direction, 0); // srm demo hook 13: wheel | SRMDemoOnLevelInput, g_srm_demo_on
+xr_3da/xrGame/Level_input.cpp | if (g_srm_demo_on) SRMDemoOnLevelInput(3, 0, 0, dx, dy); // srm demo hook 13: mouse move | SRMDemoOnLevelInput, g_srm_demo_on
+xr_3da/xrGame/Level_input.cpp | if (g_srm_demo_on) SRMDemoOnLevelInput(0, key, get_binded_action(key), 0, 0); // srm demo hook 13: press, also of a button | SRMDemoOnLevelInput, g_srm_demo_on
+xr_3da/xrGame/Level_input.cpp | if (g_srm_demo_on) SRMDemoOnLevelInput(1, key, get_binded_action(key), 0, 0); // srm demo hook 13: release | SRMDemoOnLevelInput, g_srm_demo_on
+xr_3da/xrGame/Level_input.cpp | if (g_srm_demo_on) SRMDemoOnLevelInput(2, key, get_binded_action(key), 0, 0); // srm demo hook 13: hold | SRMDemoOnLevelInput, g_srm_demo_on
+xr_3da/xrGame/MainMenu.cpp | if (g_srm_demo_on) SRMDemoOnMenu(bActivate); // srm demo hook 16 | SRMDemoOnMenu, g_srm_demo_on
+xr_3da/xrGame/MainMenu.cpp | extern bool g_srm_ed_pointer; // srm_demo/ed/SrmEdInput.cpp | g_srm_ed_pointer
+xr_3da/xrGame/MainMenu.cpp | (flRestoreCursor,GetUICursor()->IsVisible() && !g_srm_ed_pointer); | g_srm_ed_pointer
+xr_3da/xrGame/MainMenu.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(8); // srm demo hook 24: main menu | g_srm_draw2d
+xr_3da/xrGame/MainMenu.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: behind the main menu | g_srm_draw2d
+xr_3da/xrGame/MainMenu.cpp | ISrmDraw2DSink* const srm_sink = g_srm_draw2d; // srm demo: kept | g_srm_draw2d
+xr_3da/xrGame/MainMenu.cpp | g_srm_draw2d = NULL; // srm demo: off for the distortion map | g_srm_draw2d
+xr_3da/xrGame/MainMenu.cpp | g_srm_draw2d = srm_sink; // srm demo: on again | g_srm_draw2d
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_CREATE, this, 0, 0, bAutoRemove); // srm demo hook 25: create | SRMD_FXP_CREATE, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_DESTROY, this); // srm demo hook 25: destroy | SRMD_FXP_DESTROY, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_PLAY, this); // srm demo hook 25: play | SRMD_FXP_PLAY, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_PLAY_AT, this, &m, 0, xform); // srm demo hook 25: play at a place | SRMD_FXP_PLAY_AT, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_STOP, this, 0, 0, bDefferedStop); // srm demo hook 25: stop | SRMD_FXP_STOP, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_PARENT, this, &m, 0, TRUE); // srm demo hook 25: transform | SRMD_FXP_PARENT, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/ParticlesObject.cpp | if (g_srm_demo_on) SRMDemoFxParticle(SRMD_FXP_PARENT, this, &m, &vel); // srm demo hook 25: parent | SRMD_FXP_PARENT, SRMDemoFxParticle, g_srm_demo_on
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(4); // srm demo hook 24: scope and gauge of the item in hand | g_srm_draw2d
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(1); // srm demo hook 24: main HUD | g_srm_draw2d
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(6); // srm demo hook 24: messages below the HUD | g_srm_draw2d
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(6); // srm demo hook 24: messages without the HUD | g_srm_draw2d
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(6); // srm demo hook 24: messages without an actor | g_srm_draw2d
+xr_3da/xrGame/UI.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(7); // srm demo hook 24: dialog windows | g_srm_draw2d
+xr_3da/xrGame/UICursor.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(10); // srm demo hook 24: cursor | g_srm_draw2d
+xr_3da/xrGame/UICursor.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: behind the cursor | g_srm_draw2d
+xr_3da/xrGame/UIStaticItem.cpp | if (g_srm_draw2d && p_cnt!=0) SRMDemo2DTiles(hShader, iPos, iVisRect, iOriginalRect, eMirrorMode, f_len, tile_x, tile_y, dwColor); // srm demo hook 22: sprite | SRMDemo2DTiles, g_srm_draw2d
+xr_3da/xrGame/UIStaticItem.cpp | if (g_srm_draw2d && p_cnt>2) SRMDemo2DFan(hShader, start_pv, u32(p_cnt)); // srm demo hook 22: turned sprite | SRMDemo2DFan, g_srm_draw2d
+xr_3da/xrGame/WeaponMagazined.cpp | if (g_srm_demo_on) SRMDemoActorShot(this); // srm demo hook 28: shot | SRMDemoActorShot, g_srm_demo_on
+xr_3da/xrGame/WeaponMagazinedWGrenade.cpp | if (g_srm_demo_on) SRMDemoActorShot(this); // srm demo hook 28: shot of the launcher | SRMDemoActorShot, g_srm_demo_on
+xr_3da/xrGame/WeaponPistol.cpp | if (g_srm_demo_on) SRMDemoActorShot(this); // srm demo hook 28: shot of a pistol | SRMDemoActorShot, g_srm_demo_on
+xr_3da/xrGame/WeaponShotgun.cpp | if (g_srm_demo_on) SRMDemoActorShot(this); // srm demo hook 28: both barrels | SRMDemoActorShot, g_srm_demo_on
+xr_3da/xrGame/alife_storage_manager.cpp | if (g_srm_demo_on) SRMDemoOnSaveWritten(temp, dest_data, dest_count, source_count); // srm demo hook 17: the bytes of the save | SRMDemoOnSaveWritten, g_srm_demo_on
+xr_3da/xrGame/alife_storage_manager.cpp | SRMDemoOnSaveLoad (save_name ? save_name : m_save_name); // srm demo hook 17: the file is open | SRMDemoOnSaveLoad
+xr_3da/xrGame/console_registrator_script.cpp | const u32 srm_origin = SRMDemoConsoleOrigin(3); // srm demo hook 10: a script | SRMDemoConsoleOrigin
+xr_3da/xrGame/console_registrator_script.cpp | SRMDemoConsoleOrigin(srm_origin); // srm demo hook 10: end of the script's command | SRMDemoConsoleOrigin
+xr_3da/xrGame/entity_alive.cpp | if (g_srm_demo_on) SRMDemoFxWallmark(wallmarkShader, end_point, wallmark_size, pTri); // srm demo hook 26: blood | SRMDemoFxWallmark, g_srm_demo_on
+xr_3da/xrGame/game_base.cpp | SRMDemoOnTimeFactor(factor); // srm demo hook 19 | SRMDemoOnTimeFactor
+xr_3da/xrGame/physics_game.cpp | if (g_srm_demo_on) SRMDemoFxWallmark(pWallmarkShader, pos, 0.09f, T); // srm demo hook 26: mark of a contact | SRMDemoFxWallmark, g_srm_demo_on
+xr_3da/xrGame/ui/UICDkey.cpp | if (g_srm_draw2d) g_srm_draw2d->TextMask(TRUE); // srm demo hook 36: the stored key is stored as '*' | g_srm_draw2d
+xr_3da/xrGame/ui/UICDkey.cpp | if (g_srm_draw2d) g_srm_draw2d->TextMask(FALSE); // srm demo hook 36: end of the text | g_srm_draw2d
+xr_3da/xrGame/ui/UICustomEdit.cpp | if (g_srm_draw2d) g_srm_draw2d->TextMask(TRUE); // srm demo hook 36: what is typed is stored as '*' | g_srm_draw2d
+xr_3da/xrGame/ui/UICustomEdit.cpp | if (g_srm_draw2d) g_srm_draw2d->TextMask(FALSE); // srm demo hook 36: end of the text | g_srm_draw2d
+xr_3da/xrGame/ui/UIDragDropListEx.cpp | if (g_srm_draw2d) SRMDemo2DGrid(hShader, drawLT, f_len, tgt_cells.width()+1, tgt_cells.height()+1); // srm demo hook 23: cells | SRMDemo2DGrid, g_srm_draw2d
+xr_3da/xrGame/ui/UIGameTutorial.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(9); // srm demo hook 24: sequence | g_srm_draw2d
+xr_3da/xrGame/ui/UIGameTutorial.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(16); // srm demo hook 24: behind the sequence | g_srm_draw2d
+xr_3da/xrGame/ui/UIMainIngameWnd.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(2); // srm demo hook 24: minimap | g_srm_draw2d
+xr_3da/xrGame/ui/UIMainIngameWnd.cpp | if (g_srm_draw2d) g_srm_draw2d->Group(1); // srm demo hook 24: main HUD again | g_srm_draw2d
+xr_3da/xrGame/ui/UIMotionIcon.cpp | SetTileColours(SRMDemoIconShades(m_curren_state)); // srm demo: shades of the icon | SRMDemoIconShades
+xr_3da/xrGame/ui/UIProgressShape.cpp | if (g_srm_draw2d) SRMDemo2DTris(sh, pv-m_sectorCount*3, m_sectorCount*3); // srm demo hook 23: gauge | SRMDemo2DTris, g_srm_draw2d
+xr_3da/xrGame/ui_base.cpp | if (g_srm_draw2d) g_srm_draw2d->Scissor(&r); // srm demo hook 33: push | g_srm_draw2d
+xr_3da/xrGame/ui_base.cpp | if (g_srm_draw2d) g_srm_draw2d->Scissor(NULL); // srm demo hook 33: none left | g_srm_draw2d
+xr_3da/xrGame/ui_base.cpp | if (g_srm_draw2d) g_srm_draw2d->Scissor(&tgt); // srm demo hook 33: the one below | g_srm_draw2d
+xr_3da/xrGame/wallmark_manager.cpp | if (g_srm_demo_on) SRMDemoFxWallmark(*pWallmarkShader, end_point, wallmark_size, pTri); // srm demo hook 26: one mark | SRMDemoFxWallmark, g_srm_demo_on
+xr_3da/xrGame/wallmark_manager.cpp | if (g_srm_demo_on) SRMDemoFxWallmark(wallmarkShader, end_point, m_wallmark_size, _t); // srm demo hook 26: marks around a blast | SRMDemoFxWallmark, g_srm_demo_on
+xr_3da/xrGame/xrGame.cpp | srmd::SRMDemoFxInit (); // srm demos: the lock of the effect hooks | SRMDemoFxInit
+xr_3da/xrGame/xrGame.cpp | SRMDemoSetGameCapture (srmd::SRMDemoGameCapture()); // srm demos: what the recorder samples | SRMDemoGameCapture, SRMDemoSetGameCapture
+xr_3da/xrGame/xrGame.cpp | SRMDemoSetGameCapture (NULL); // srm demos: the DLL goes | SRMDemoSetGameCapture
+xr_3da/xrGame/xrGame.cpp | SRMDemoSetParamSource (srmd::SRMDemoParamSource()); // srm demos: the values the game computes with | SRMDemoParamSource, SRMDemoSetParamSource
+xr_3da/xrGame/xrGame.cpp | SRMDemoSetParamSource (NULL); // srm demos: the DLL goes | SRMDemoSetParamSource
+xr_3da/xrGame/xr_level_controller.cpp | const u32 srm_origin = SRMDemoConsoleOrigin(1); // srm demo hook 10: a bound key | SRMDemoConsoleOrigin
+xr_3da/xrGame/xr_level_controller.cpp | SRMDemoConsoleOrigin(srm_origin); // srm demo hook 10: end of the bound command | SRMDemoConsoleOrigin
+xr_3da/xrRender_R1/ParticleEffect.h | virtual BOOL SRMParticleParent (Fmatrix& m) const { const BOOL x = m_RT_Flags.is(flRT_XFORM) != FALSE; if (x) m.set(m_XFORM); else m.translate(m_InitialPosition); return x; } // srm demos | SRMParticleParent
+xr_3da/xrRender_R1/ParticleGroup.cpp | BOOL CParticleGroup::SRMParticleParent(Fmatrix& m) const | SRMParticleParent
+xr_3da/xrRender_R1/ParticleGroup.cpp | static_cast<CParticleEffect*>(items.front()._effect)->SRMParticleParent(m); | SRMParticleParent
+xr_3da/xrRender_R1/ParticleGroup.h | virtual BOOL SRMParticleParent (Fmatrix& m) const; // srm demos | SRMParticleParent
+xr_3da/xrRender_R2/ParticleEffect.h | virtual BOOL SRMParticleParent (Fmatrix& m) const { const BOOL x = m_RT_Flags.is(flRT_XFORM) != FALSE; if (x) m.set(m_XFORM); else m.translate(m_InitialPosition); return x; } // srm demos | SRMParticleParent
+xr_3da/xrRender_R2/ParticleGroup.cpp | BOOL CParticleGroup::SRMParticleParent(Fmatrix& m) const | SRMParticleParent
+xr_3da/xrRender_R2/ParticleGroup.cpp | static_cast<CParticleEffect*>(items.front()._effect)->SRMParticleParent(m); | SRMParticleParent
+xr_3da/xrRender_R2/ParticleGroup.h | virtual BOOL SRMParticleParent (Fmatrix& m) const; // srm demos | SRMParticleParent
+
+# --- P22
+# The frame host (G.3): the host branch of Run, the clock pin, the gates of the timer and the environment, the render
+# of an inactive window.
+xr_3da/IGame_Persistent.cpp | if((!Device.Paused() || Device.dwPrecacheFrame) && !g_srm_frame_host) | g_srm_frame_host
+xr_3da/device.cpp | if (Device.b_is_Active || g_srm_run_inactive) { | g_srm_run_inactive
+xr_3da/device.cpp | static void srm_host_frame(CTimer_paused& timer, CTimer_paused& timer_global, u32 time_continual) | srm_host_frame
+xr_3da/device.cpp | ISrmFrameHost* const host = g_srm_frame_host; | g_srm_frame_host
+xr_3da/device.cpp | if (g_srm_frame_host != host) return; | g_srm_frame_host
+xr_3da/device.cpp | if (g_srm_frame_host != host || !host->BeginShow(camera) || g_srm_frame_host != host) | g_srm_frame_host
+xr_3da/device.cpp | if (g_srm_frame_host == host) | g_srm_frame_host
+xr_3da/device.cpp | if (s_srm_clock_pinned && !g_srm_frame_host) srm_host_unpin (Timer, TimerGlobal); | g_srm_frame_host
+xr_3da/device.cpp | }else if (g_srm_frame_host) { | g_srm_frame_host
+xr_3da/device.cpp | srm_host_frame (Timer, TimerGlobal, TimerMM.GetElapsed_ms() + g_srm_continual_lead); | srm_host_frame, g_srm_continual_lead
+xr_3da/device.cpp | if (!g_srm_frame_host) SpeedrunTimerOnFrame (); | g_srm_frame_host
+xr_3da/device.cpp | if (s_srm_no_present) ++g_srm_not_presented; | g_srm_not_presented
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoOnHostFrame(); // srm demo hook 40: the writer's answers, which hooks 2 and 3 fetch elsewhere | SRMDemoOnHostFrame, g_srm_demo_on
+xr_3da/xrGame/GamePersistent.cpp | if(!Device.Paused() && !g_srm_frame_host) | g_srm_frame_host
+
+# --- P23a
+# The demo player: the gates of G.2 and G.3 while its host is set or a job runs, and the three loaders that go on without
+# a missing file while a demo is open (g_srm_soft_missing, G.5).
+xr_3da/SkeletonAnimated.cpp | void SRMMissingMotionsWrite (IWriter& out, const vecBones& bones); | SRMMissingMotionsWrite
+xr_3da/SkeletonAnimated.cpp | if (g_srm_soft_missing) | g_srm_soft_missing
+xr_3da/SkeletonAnimated.cpp | SRMMissing (SRM_MISSING_MOTIONS,nm); | SRMMissing
+xr_3da/SkeletonAnimated.cpp | SRMMissingMotionsWrite (none,*bones); | SRMMissingMotionsWrite
+xr_3da/xrGame/GamePersistent.cpp | if(g_srm_job) return; | g_srm_job
+xr_3da/xrGame/GamePersistent.cpp | if (!g_srm_frame_host) SpeedrunTimerNotifyLoading(); | g_srm_frame_host
+xr_3da/xrRender_R1/ModelPool.cpp | if (g_srm_soft_missing){ | g_srm_soft_missing
+xr_3da/xrRender_R1/ModelPool.cpp | if (xr_strcmp(N,SRM_MISSING_NAME)) SRMMissing (SRM_MISSING_MODEL,N); | SRMMissing
+xr_3da/xrRender_R1/ModelPool.cpp | SRMMissingModelWrite (box); | SRMMissingModelWrite
+xr_3da/xrRender_R1/Texture.cpp | if (g_srm_soft_missing) | g_srm_soft_missing
+xr_3da/xrRender_R1/Texture.cpp | if (xr_strcmp(fname,SRM_MISSING_NAME)) SRMMissing (SRM_MISSING_TEXTURE,fname); | SRMMissing
+xr_3da/xrRender_R1/Texture.cpp | return SRMMissingTexture (ret_msize); | SRMMissingTexture
+xr_3da/xrRender_R2/ModelPool.cpp | if (g_srm_soft_missing){ | g_srm_soft_missing
+xr_3da/xrRender_R2/ModelPool.cpp | if (xr_strcmp(N,SRM_MISSING_NAME)) SRMMissing (SRM_MISSING_MODEL,N); | SRMMissing
+xr_3da/xrRender_R2/ModelPool.cpp | SRMMissingModelWrite (box); | SRMMissingModelWrite
+xr_3da/xrRender_R2/Texture.cpp | if (g_srm_soft_missing) | g_srm_soft_missing
+xr_3da/xrRender_R2/Texture.cpp | if (xr_strcmp(fname,SRM_MISSING_NAME)) SRMMissing (SRM_MISSING_TEXTURE,fname); | SRMMissing
+xr_3da/xrRender_R2/Texture.cpp | return SRMMissingTexture (ret_msize); | SRMMissingTexture
+# Engine lines of the demo player without a demo name, and the two functions of the renderers. The stencil states after a
+# reset (OnDeviceReset) are a fault of the engine that a scene without lights shows on R2.
+xr_3da/Render.h | virtual BOOL srm_particle_exists (LPCSTR name) = 0; | srm_particle_exists
+xr_3da/Render.h | virtual void srm_light_update (IRenderable* O) = 0; | srm_light_update
+xr_3da/xrRender_R1/FStaticRender.cpp | BOOL CRender::srm_particle_exists (LPCSTR name) | srm_particle_exists
+xr_3da/xrRender_R1/FStaticRender.cpp | void CRender::srm_light_update (IRenderable* O) | srm_light_update
+xr_3da/xrRender_R1/FStaticRender.h | virtual BOOL srm_particle_exists (LPCSTR name); | srm_particle_exists
+xr_3da/xrRender_R1/FStaticRender.h | virtual void srm_light_update (IRenderable* O); | srm_light_update
+xr_3da/xrRender_R2/r2.cpp | BOOL CRender::srm_particle_exists (LPCSTR name) | srm_particle_exists
+xr_3da/xrRender_R2/r2.cpp | void CRender::srm_light_update (IRenderable* O) | srm_light_update
+xr_3da/xrRender_R2/r2.h | virtual BOOL srm_particle_exists (LPCSTR name); | srm_particle_exists
+xr_3da/xrRender_R2/r2.h | virtual void srm_light_update (IRenderable* O); | srm_light_update
+xr_3da/SpeedrunTimer.cpp | return !!(g_pGameLevel && g_pGameLevel->bReady && !g_srm_frame_host); // the level of an srm demo is no run | g_srm_frame_host
+xr_3da/xrGame/MainMenu.cpp | if (DIK_ESCAPE == dik && g_srm_frame_host && MainInputReceiver() == m_startDialog){ | g_srm_frame_host
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_frame_host && (!pUI || !Level().game)) return; | Level, g_srm_frame_host
+xr_3da/xrGame/Level.cpp | if (g_srm_frame_host && !Level().game) return GAME_SINGLE; | GAME_SINGLE, g_srm_frame_host
+xr_3da/xrRender_R2/light_smapvis.cpp | testQ_frame = u32(-1); | testQ_frame
+xr_3da/xrTheora_Surface.h | u32 Length () {return tm_total;} // ms; the srm demo player never asks for a time behind it | Length
+xr_3da/R_Backend.h | void OnDeviceReset (); // after a reset of the device: the kept states are not the device's any more | OnDeviceReset
+xr_3da/R_Backend_Runtime.cpp | void CBackend::OnDeviceReset () | OnDeviceReset
+xr_3da/Device_destroy.cpp | if (g_srm_frame_host) RCache.OnDeviceReset (); // srm demos only: the stock game keeps its picture after vid_restart | g_srm_frame_host, OnDeviceReset
+xr_3da/xrGame/console_commands.cpp | if (g_pGameLevel && (!g_srm_frame_host || Level().Server)) // an srm demo has a level without a server | Level, g_srm_frame_host
+xr_3da/xrGame/console_commands.cpp | if (g_pGameLevel && (!g_srm_frame_host || Level().Server)) // CCC_SV_Float: as above | Level, g_srm_frame_host
+xr_3da/xrGame/console_commands.cpp | if (g_srm_frame_host && (!g_pGameLevel || !Level().Server)) return; // likewise: an srm demo | Level, g_srm_frame_host
+xr_3da/xrGame/console_commands.cpp | if (g_srm_frame_host && (!g_pGameLevel || !Level().game)) return; // an srm demo has a level without a client game | Level, g_srm_frame_host
+xr_3da/xrGame/console_commands.cpp | if (g_srm_frame_host && (!g_pGameLevel || !Level().Server)) return; // net_dbg_objects over an srm demo | Level, g_srm_frame_host
+xr_3da/xrGame/console_commands.cpp | if (g_srm_frame_host && (!g_pGameLevel || !Level().Server)) return; // sv_addmap over an srm demo | Level, g_srm_frame_host
+
+# --- P23c
+# The first person model of an open demo, and the light of the body behind it: one test of a pointer each, NULL without a demo.
+xr_3da/xrGame/HUDManager.cpp | void (*g_srm_hud_draw)(u32 pass) = NULL; | g_srm_hud_draw
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_hud_draw) { g_srm_hud_draw(0); return; } | g_srm_hud_draw
+xr_3da/xrGame/HUDManager.cpp | if (g_srm_hud_draw) { g_srm_hud_draw(1); return; } | g_srm_hud_draw
+xr_3da/xrRender_R1/FStaticRender.cpp | else if (g_srm_view_object) { | g_srm_view_object
+xr_3da/xrRender_R1/FStaticRender.cpp | CROS_impl* R = (CROS_impl*) g_srm_view_object->renderable_ROS(); | g_srm_view_object
+xr_3da/xrRender_R1/FStaticRender.cpp | if (R) R->update (g_srm_view_object); | g_srm_view_object
+xr_3da/xrRender_R2/r2_R_render.cpp | else if (g_srm_view_object) { | g_srm_view_object
+xr_3da/xrRender_R2/r2_R_render.cpp | CROS_impl* R = (CROS_impl*) g_srm_view_object->renderable_ROS(); | g_srm_view_object
+xr_3da/xrRender_R2/r2_R_render.cpp | if (R) R->update (g_srm_view_object); | g_srm_view_object
+
+# --- P24
+
+# --- P26b1
+xr_3da/xrGame/GamePersistent.cpp | void SRMEdRenderWorld(); | SRMEdRenderWorld
+xr_3da/xrGame/GamePersistent.cpp | SRMEdRenderWorld(); // srm demo editor: likewise, returns at once without an open editor | SRMEdRenderWorld
+xr_3da/device.cpp | if (!s_srm_no_overlays && ( | s_srm_no_overlays
+xr_3da/XR_IOConsole.cpp | if (g_srm_frame_host) bGame = true; // srm demo player: its picture is under the console, also without a level | g_srm_frame_host
+xr_3da/XR_IOConsole.cpp | else if (g_srm_frame_host) Hide(); // srm demo player: without a level there is something to go back to as well | g_srm_frame_host
+
+# --- P26b2
+
+# --- P27
+xr_3da/xrGame/console_commands.cpp | { extern void SRMEdRegisterCommands(); SRMEdRegisterCommands(); } // srm demo editor commands | SRMEdRegisterCommands
+
+# --- P30a
+# The virtual back buffer of a render job (I.3, I.10): every line is behind g_srm_job, but for the focus and for
+# g_srm_continual_lead: that is 0 until a job was faster than its film. FrameMove's line is a line of the original engine.
+xr_3da/Device_destroy.cpp | if (g_srm_job) SRMVbbAbort (); // the game quits inside an srm render job | SRMVbbAbort, g_srm_job
+xr_3da/Device_destroy.cpp | if (g_srm_job) SRMVbbAbort (); // srm render job: its default-pool objects | SRMVbbAbort, g_srm_job
+xr_3da/device.cpp | if (g_srm_job) SRMVbbBind (); | SRMVbbBind, g_srm_job
+xr_3da/device.cpp | if (g_srm_job) SRMVbbScene (); | SRMVbbScene, g_srm_job
+xr_3da/device.cpp | if (g_srm_job && !s_srm_no_present) SRMVbbPreview (); | SRMVbbPreview, g_srm_job
+xr_3da/device.cpp | g_srm_frame_plan = &plan; | g_srm_frame_plan
+xr_3da/device.cpp | g_srm_frame_plan = NULL; | g_srm_frame_plan
+xr_3da/device.cpp | static u32 g_srm_continual_lead = 0; | g_srm_continual_lead
+xr_3da/device.cpp | if (Device.dwTimeContinual > time_continual) g_srm_continual_lead += Device.dwTimeContinual - time_continual; | g_srm_continual_lead
+xr_3da/device.cpp | tas_editor_session_frame (TimerMM.GetElapsed_ms() + g_srm_continual_lead); | g_srm_continual_lead
+xr_3da/device.cpp | dwTimeContinual = TimerMM.GetElapsed_ms () + g_srm_continual_lead; | g_srm_continual_lead
+xr_3da/device.cpp | if (!b_is_Active && !g_srm_run_inactive) Sleep (1); | g_srm_run_inactive
+xr_3da/device.cpp | if (g_tas_run_inactive || g_srm_run_inactive) bActive = TRUE; | g_srm_run_inactive
+xr_3da/xrGame/MainMenu.cpp | if(IsActive() && g_pGameLevel && !g_srm_job) | g_srm_job
+xr_3da/xrRender_R1/FStaticRender_RenderTarget.cpp | if (g_srm_job) { | g_srm_job
+xr_3da/xrRender_R1/FStaticRender_RenderTarget.cpp | (ps_r__Supersample>1 && !g_srm_job) | g_srm_job
+xr_3da/xrRender_R1/r__occlusion.cpp | if (T.GetElapsed_ms() > (g_srm_job ? 5000u : 500u)) { | g_srm_job
+xr_3da/xrRender_R2/r2_rendertarget_accum_direct.cpp | if (!g_srm_frame_plan) w_shift += 0.003f*Device.fTimeDelta; | g_srm_frame_plan
+xr_3da/xrRender_R2/r2_rendertarget_accum_direct.cpp | const float shift = g_srm_frame_plan ? 0.003f*Device.fTimeGlobal : w_shift; | g_srm_frame_plan
+xr_3da/xrRender_R2/r2_rendertarget_phase_bloom.cpp | const float dt = g_srm_job && g_srm_frame_plan ? g_srm_frame_plan->post_dt : Device.fTimeDelta; | g_srm_job, g_srm_frame_plan
+xr_3da/xrRender_R2/r2_rendertarget_phase_luminance.cpp | const float dt = g_srm_job && g_srm_frame_plan ? g_srm_frame_plan->post_dt : Device.fTimeDelta; | g_srm_job, g_srm_frame_plan
+xr_3da/xrRender_R2/r__occlusion.cpp | if (T.GetElapsed_ms() > (g_srm_job ? 5000u : 500u)) { | g_srm_job
+xr_3da/xr_ioc_cmd.cpp | if (g_srm_job) { | g_srm_job
+
+# --- P24
+# The lightning of an open demo comes from its records (G.2, G.6): NULL without a demo.
+# After a jump of the demo time the drops of the old time go; only the player sets it.
+xr_3da/Rain.cpp | ENGINE_API BOOL g_srm_rain_reset = FALSE; // srm demo player (G.6): set at a jump of the demo time | g_srm_rain_reset
+xr_3da/Rain.cpp | if (g_srm_rain_reset){ g_srm_rain_reset = FALSE; | g_srm_rain_reset
+xr_3da/thunderbolt.cpp | const SSrmBoltShow& b = *g_srm_bolt_show; | SSrmBoltShow, g_srm_bolt_show
+xr_3da/thunderbolt.cpp | ENGINE_API const SSrmBoltShow* g_srm_bolt_show = NULL; | g_srm_bolt_show
+xr_3da/thunderbolt.cpp | if (g_srm_bolt_show){ // srm demo player: the recorded bolt and no other | g_srm_bolt_show
+xr_3da/thunderbolt.cpp | if (s_srm_shown && !g_srm_bolt_show) state = stIdle; | g_srm_bolt_show
+xr_3da/thunderbolt.cpp | s_srm_shown = g_srm_bolt_show!=NULL; | g_srm_bolt_show
+# No rain sound and no bolt (with its thunder) of the engine's own while a demo has the frame, also before its first bolt record.
+xr_3da/Rain.cpp | if (g_srm_frame_host){ // srm demo player: no sound of the engine's own | g_srm_frame_host
+xr_3da/thunderbolt.cpp | if (state==stIdle && (id>=0) && !g_srm_frame_host) Bolt | g_srm_frame_host
+# Occlusion: a query is fetched once, also when its light goes between two frame numbers; no occluder, no old matrix.
+xr_3da/xrRender_R2/light_smapvis.cpp | testQ_frame = Device.dwFrame-1; // a query is fetched once | testQ_frame
+xr_3da/xrRender_R1/HOM.cpp | if (g_srm_frame_plan) ZeroMemory(&m_xform_01,sizeof(m_xform_01)); | g_srm_frame_plan
+xr_3da/xrRender_R1/HOM.cpp | if (g_srm_frame_plan) s_srm_level = true; | g_srm_frame_plan
+xr_3da/xrRender_R1/HOM.cpp | if (s_srm_level) ZeroMemory(&m_xform_01,sizeof(m_xform_01)); | ZeroMemory
+xr_3da/xrRender_R2/HOM.cpp | if (g_srm_frame_plan) ZeroMemory(&m_xform_01,sizeof(m_xform_01)); | g_srm_frame_plan
+xr_3da/xrRender_R2/HOM.cpp | if (g_srm_frame_plan) s_srm_level = true; | g_srm_frame_plan
+xr_3da/xrRender_R2/HOM.cpp | if (s_srm_level) ZeroMemory(&m_xform_01,sizeof(m_xform_01)); | ZeroMemory
+# The flare of the sun begins anew at a jump (P24b): only the player sets the flag, it is FALSE without a demo.
+xr_3da/xr_efflensflare.cpp | ENGINE_API BOOL g_srm_flare_reset = FALSE; // srm demo player (G.6): set at a jump of the demo time and while it stands | g_srm_flare_reset
+xr_3da/xr_efflensflare.cpp | const BOOL srm_reset = g_srm_flare_reset; | g_srm_flare_reset
+xr_3da/xr_efflensflare.cpp | if (srm_reset){ g_srm_flare_reset = FALSE; | g_srm_flare_reset
+xr_3da/xr_efflensflare.cpp | if (srm_reset) fBlend = TP.vis; | srm_reset
+
+# --- P30b
+
+# --- P31
+
+# --- P37
+# The chain code (F.7) beside the timer's panel, wherever the panel is drawn (statistics, loading screens).
+xr_3da/SpeedrunTimer.cpp | extern void SRMDemoDrawChainCode(CGameFont& font, float left, float right, float y); | SRMDemoDrawChainCode
+xr_3da/SpeedrunTimer.cpp | if (g_srm_demo_on) { | g_srm_demo_on
+xr_3da/SpeedrunTimer.cpp | SRMDemoDrawChainCode(*pFontToUse, chain_left, chain_right, chain_y); // srm demo: F.7 | SRMDemoDrawChainCode
+
+# Fix round 1 of the playtest w9-newuser-r1: no speedometer, position or timer over the browser and the notice.
+xr_3da/Stats.cpp | if (b_speedometer && !g_tas_editor_hide_overlays && !g_srm_overlays_covered) { | g_srm_overlays_covered
+xr_3da/Stats.cpp | if (ShowPositionEnabled() && !g_tas_editor_hide_overlays && !g_srm_overlays_covered) { | g_srm_overlays_covered
+xr_3da/Stats.cpp | if (b_speedrun_timer && !g_tas_editor_hide_overlays && !g_srm_overlays_covered) { | g_srm_overlays_covered
+xr_3da/XR_IOConsole.cpp | g_srm_overlays_covered &= ~SRM_COVER_NOTICE; // srm demo: the notice was read | g_srm_overlays_covered
+
+# Fix fix-replayer-demo-input: the replayer does not see the loads of a demo level.
+xr_3da/xrGame/GamePersistent.cpp | if (!g_srm_frame_host) TASReplayerNotifyLoading(); | g_srm_frame_host
+xr_3da/x_ray.cpp | if (!g_srm_frame_host) TASReplayerNotifyLoadStage(load_stage); | g_srm_frame_host
+
+# Fix srm-demos-smoothcam: the strafebot's smooth view goes into a demo beside the view drawn, with the sway of the first
+# person model that belongs to it, and a demo shows the one that tas_strafebot_smoothcam asks for (E.6a CAM TURN).
+xr_3da/device.cpp | if (g_srm_demo_on) SRMDemoNoteViewTurn(offset, StrafebotSmoothCamDemoOffset()); | SRMDemoNoteViewTurn, g_srm_demo_on
+xr_3da/xrGame/HudItem.cpp | if (g_srm_demo_on){ | g_srm_demo_on
+xr_3da/xrGame/HudItem.cpp | SRMDemoNoteViewHud (hud_shift); // srm demo: the HUD model of the smooth view | SRMDemoNoteViewHud
+xr_3da/xrGame/console_commands.cpp | SRMDemoViewTurnSource(&g_tas_strafebot_smoothcam); | SRMDemoViewTurnSource
+
+# Editor world effects and D3D9 resource lifetime
+xr_3da/xrRender_R2/r2_rendertarget_phase_combine.cpp | if (g_srm_effectors_opaque) | g_srm_effectors_opaque
+xr_3da/xrRender_R2/r2_rendertarget_phase_combine.cpp | g_srm_effectors_opaque(rt_Generic_0->pRT, rt_Color->pSurface, rt_Accumulator->pSurface); | g_srm_effectors_opaque
+xr_3da/Device_destroy.cpp | if (g_srm_effectors_reset) g_srm_effectors_reset(); // release demo passes before destruction | g_srm_effectors_reset
+xr_3da/Device_destroy.cpp | if (g_srm_effectors_reset) g_srm_effectors_reset(); // release demo passes before reset | g_srm_effectors_reset
+xr_3da/xrRender_R2/r2_rendertarget_phase_scene.cpp | if (g_srm_frame_plan && (g_srm_frame_plan->flags & SRM_FRAME_WORLD) && | g_srm_frame_plan
+xr_3da/xrRender_R2/r2_rendertarget_phase_scene.cpp | (g_srm_frame_plan->effectors.Rays() || g_srm_frame_plan->effectors.v[srmd::aoOn])) { | g_srm_frame_plan
+xr_3da/SrmPure.cpp | const u32 srm_origin = SRMDemoConsoleOrigin(3); // a script: nothing else runs commands on another thread | SRMDemoConsoleOrigin
+xr_3da/SrmPure.cpp | SRMDemoConsoleOrigin (srm_origin); | SRMDemoConsoleOrigin
+xr_3da/xrGame/SrmPureStock.cpp | return SRMTestFlag(); | SRMTestFlag
+
+# Which random numbers the game uses, in words (SRMDemoFacts.h).
+xr_3da/xrGame/TasPureRows.cpp | SRMDemoSetRandomSource (TasRandomWords); | SRMDemoSetRandomSource
+
+# --- Console variables in demos (design T3)
+xr_3da/device.cpp | else if (s_srm_no_overlays && psDeviceFlags.test(rsStatistic) && !g_srm_job) | g_srm_job
+xr_3da/device.cpp | g_srm_overlays_covered |= SRM_COVER_STATS; | g_srm_overlays_covered
+xr_3da/device.cpp | g_srm_overlays_covered &= ~SRM_COVER_STATS; | g_srm_overlays_covered
+xr_3da/xrGame/GamePersistent.cpp | if (!g_srm_frame_host && pApp && pApp->pFontSystem | g_srm_frame_host
+
+# --- live cvars (2026-12-31): the live overlays draw through the code that the demo player uses too.
+xr_3da/SpeedrunTimer.cpp | SRMOverlayTimerLook(look); | SRMOverlayTimerLook
+xr_3da/SpeedrunTimer.cpp | const LPCSTR font_section = SRMOverlayTimerFontSection(); | SRMOverlayTimerFontSection
+xr_3da/Speedometer.cpp | SRMOverlaySpeedLook(look); | SRMOverlaySpeedLook
+xr_3da/Speedometer.cpp | SRMOverlayPositionLook(look); | SRMOverlayPositionLook
+xr_3da/Stats.cpp | const float dt = g_srm_frame_plan ? g_srm_frame_plan->post_dt : Device.fTimeDelta; | g_srm_frame_plan
+# The names of the files that scripts take.
+xr_3da/xrGame/fs_registrator_script.cpp | SRMDemoOnScriptFile (file->name, 3); | SRMDemoOnScriptFile
+xr_3da/xrGame/script_storage.cpp | SRMDemoOnScriptFile (lua_tostring(L, 1) | SRMDemoOnScriptFile

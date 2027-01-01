@@ -1,0 +1,4 @@
++autosprint
++forward
+zone(#, #, # | #, #, #, #, #)
+yaw(#); +moveright; tas_strafebot #; tas_strafebot_side #; +jump; airborne(); -jump; ground(); waitPH(#)

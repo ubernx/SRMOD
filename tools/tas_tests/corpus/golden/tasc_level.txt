@@ -1,0 +1,10 @@
+# tas_dump v1
+file tasc_level.ltx
+accepted 1
+type level
+level_key l05bar
+start_zone 1 43A384FE 40A15810 C3217375 3E4CCCCD 3E4CCCCD 3E4CCCCD 00000000 00000000 3F800000 00000000 00000000 00000000 3F800000 80000000 80000000 00000000 3F800000
+event +forward;waitMS(10)
+cell 0 4 3F800000
+cell 1 201 41200000
+# end cells=2 zones=0 console=0

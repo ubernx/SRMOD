@@ -1,0 +1,29 @@
+; The script of the editor session scenarios (tools/tas_scenarios/session_basic.py and the
+; scenarios after it). It is the baseline script, tools/tas_tests/scripts/main_base.ltx, as a
+; default script with an attached save: save_name names tas_test_base, the harness's copy of the
+; user's cnpptower save. The harness installs it in the private application-data script root,
+; $app_data_root$\tas_scripts\, so outside the editor it is the default script that autostarts
+; after a load of that save, and the editor opens it as the project tas_test_base.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++autosprint
++forward
+waitPH(5)
+-forward
+waitPH(35)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(40)
+-crouch
+airborne()
+waitPH(300)
+-forward
+-autosprint

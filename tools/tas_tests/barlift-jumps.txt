@@ -1,0 +1,23 @@
+# jmax | gap per strafed jump (gap >= 1.0) of tools/tas_tests/scripts/barlift.ltx
+# (sha1 77d0fc0f3e6976ee1b26c78083890fe8de4689ab), the user's barlift.ltx (ruling S-65).
+# Measured once on this build: speedometer jumps 2 to 18 of intermediate/playtest_3/start2_outside.log,
+# play test P3, 2026-11-22; confirmed by barstrafed_outside of task 11b.
+# The lift jump (gap 0.083) is no row.
+  jmax | gap
+14.235 | 9.777
+14.051 | 9.016
+13.839 | 8.226
+13.804 | 7.987
+13.587 | 7.192
+13.722 | 7.719
+13.432 | 7.729
+13.819 | 8.115
+13.645 | 7.453
+13.650 | 7.568
+13.799 | 7.981
+13.278 | 6.004
+14.400 | 10.492
+13.792 | 7.982
+13.943 | 8.517
+13.720 | 7.721
+13.693 | 7.591

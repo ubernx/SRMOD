@@ -1,0 +1,36 @@
+@log grammar_golden begin
+@wait_menu
+tas_replayer 1
+tas_replayer_reload
+tas_replayer_dump tasc_bom
+tas_replayer_dump tasc_case
+tas_replayer_dump tasc_comments
+tas_replayer_dump tasc_console
+tas_replayer_dump tasc_ctrl_z
+tas_replayer_dump tasc_default
+tas_replayer_dump tasc_eol_cr
+tas_replayer_dump tasc_eol_lf
+tas_replayer_dump tasc_eol_mixed
+tas_replayer_dump tasc_inc_target
+tas_replayer_dump tasc_include
+tas_replayer_dump tasc_level
+tas_replayer_dump tasc_lift
+tas_replayer_dump tasc_lift_ceiling
+tas_replayer_dump tasc_lift_opt
+tas_replayer_dump tasc_no_final_newline
+tas_replayer_dump tasc_nul
+tas_replayer_dump tasc_numbers
+tas_replayer_dump tasc_plain
+tas_replayer_dump tasc_plain_level
+tas_replayer_dump tasc_rec_a
+tas_replayer_dump tasc_rec_b
+tas_replayer_dump tasc_reject_nolevel
+tas_replayer_dump tasc_reject_notype
+tas_replayer_dump tasc_reject_nozone
+tas_replayer_dump tasc_reject_type
+tas_replayer_dump tasc_spacing
+tas_replayer_dump tasc_stats
+tas_replayer_dump tasc_zones
+@log grammar_golden end
+@flush
+quit

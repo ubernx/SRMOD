@@ -1,0 +1,14 @@
+@log script_roots begin
+@wait_menu
+tas_replayer 1
+tas_replayer_reload
+tas_replayer_list
+tas_replayer_dump roots_a
+tas_replayer_dump sub\roots_b
+@log script_roots end
+@flush
+tas_trace roots_main
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+@wait_script
+@flush
+quit

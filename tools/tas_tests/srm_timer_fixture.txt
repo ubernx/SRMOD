@@ -1,0 +1,12 @@
+@timeout 300
+@log srm_fixture begin
+@wait_menu
+start server(all/single/alife/new) client(localhost)
+@wait_level
+@wait_frames 120
+save tas_srm_escape
+@wait_frames 120
+@actor
+@log srm_fixture end
+@flush
+quit

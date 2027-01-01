@@ -1,0 +1,16 @@
+@log script_roots_off begin
+@wait_menu
+tas_replayer 1
+start server(tas_test_cnpp/single/alife/load) client(localhost)
+@wait_level
+@wait_frames 300
+tas_replayer_list
+@log script_roots_off run without a name
+tas_replayer_run
+@wait_frames 5
+@log script_roots_off run by key
+tas_replayer_run main
+@wait_frames 5
+@log script_roots_off end
+@flush
+quit

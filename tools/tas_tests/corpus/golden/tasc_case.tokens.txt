@@ -1,0 +1,12 @@
+# tas_tokens v1
+token 0 wait opcode=201 hold=0 value=40A00000 zone=0 name=waitms text=WAITMS(5)
+token 1 hold opcode=4 hold=1 value=3F800000 zone=0 name=forward text=+Forward
+token 2 function opcode=204 hold=0 value=41200000 zone=0 name=yaw text=Yaw(10)
+token 3 wait opcode=211 hold=0 value=00000000 zone=1 3F800000 40000000 40400000 3F800000 3F800000 3F800000 00000000 00000000 3F800000 00000000 00000000 00000000 3F800000 80000000 80000000 00000000 3F800000 name=zone text=ZONE(1,2,3|1,1,1,0,0)
+token 4 pulse opcode=107 hold=0 value=00000000 zone=0 name=jump text=JUMP
+cell 0 token=0
+cell 1 token=1
+cell 2 token=2
+cell 3 token=3
+cell 4 token=4
+# end tokens=5 cells=5

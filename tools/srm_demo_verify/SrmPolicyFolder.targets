@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- The policy folder that ships with the mod (spec F.8): tools\srm_demo_verify\policy is copied to
+       binaries\<configuration>\srm_demo_policy, beside XR_3DA.exe and srm_demo_verify.exe, after every build of
+       XR_3DA.vcxproj, also of one with nothing to compile. The folder is made anew, so that a list that was taken away
+       does not stay behind. One project only: two that make the folder at the same time would be in each other's way.
+       The folder "policy" beside the exe is the copy that earlier builds made.
+       modules.txt gets one more line: OpenAL32.dll of this build with its hash. X11 knows that DLL only by its hash
+       (a proxy DLL takes its place), and the mod builds its own. The certificate of a release names it as well. Whoever
+       needs the lists of this build takes them from that folder; the last line of the output says where it is. -->
+  <Target Name="SrmPolicyFolder" AfterTargets="Build">
+    <PropertyGroup>
+      <SrmBinaries>$(MSBuildThisFileDirectory)..\..\binaries\$(Configuration)\</SrmBinaries>
+      <SrmPolicyOut>$(SrmBinaries)srm_demo_policy\</SrmPolicyOut>
+    </PropertyGroup>
+    <ItemGroup>
+      <SrmPolicyFile Include="$(MSBuildThisFileDirectory)policy\*.txt" />
+      <SrmOpenAL Include="$(SrmBinaries)OpenAL32.dll" Condition="Exists('$(SrmBinaries)OpenAL32.dll')" />
+    </ItemGroup>
+    <RemoveDir Directories="$(SrmPolicyOut);$(SrmBinaries)policy" />
+    <Copy SourceFiles="@(SrmPolicyFile)" DestinationFolder="$(SrmPolicyOut)" />
+    <GetFileHash Files="@(SrmOpenAL)" Algorithm="SHA256" HashEncoding="hex" Condition="'@(SrmOpenAL)' != ''">
+      <Output TaskParameter="Items" ItemName="SrmOpenALHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(SrmPolicyOut)modules.txt" Lines="@(SrmOpenALHash->'%(Filename)%(Extension) %(FileHash)')"
+      Condition="'@(SrmOpenALHash)' != ''" />
+    <Message Importance="high" Condition="'@(SrmOpenALHash)' != ''"
+      Text="srm_demo_policy: the lists of this build, with the hash of its OpenAL32.dll in modules.txt: $([System.IO.Path]::GetFullPath('$(SrmPolicyOut)'))" />
+    <Message Importance="high" Condition="'@(SrmOpenALHash)' == ''"
+      Text="srm_demo_policy: the lists of this build, WITHOUT a line for OpenAL32.dll, which is not built: $([System.IO.Path]::GetFullPath('$(SrmPolicyOut)'))" />
+  </Target>
+</Project>

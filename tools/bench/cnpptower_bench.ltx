@@ -1,0 +1,26 @@
+; Benchmark run of the unattended strafebot benchmark (tools\strafebot_bench.ps1 -Mode bench
+; and -Mode old). The harness replaces @JUMP_MS@ with the wait before the jump, by default
+; the probe's edge tick times the tick length minus 100 ms, and writes the result as
+; gamedata\config\main.ltx of its staging root (the game install is never written). In
+; -Mode old it also adds the line "tas_strafebot_w 1" after "tas_strafebot 1", which the
+; previous strafebot needs for a forward-only jump and the model-based build rejects
+; harmlessly. No waitMS follows the jump: a logical-ms wait does not resolve once the game
+; pauses or enters a menu, while ground() resolves on a landing and on the void boundary
+; disable alike.
+
+[script_stats]
+script_type = default
+
+[script_event]
+tas_strafebot 1
+tas_cgaz 1
+tas_strafebot_log 1
+tas_trace bench
++autosprint
++forward
+waitMS(@JUMP_MS@)
+jump
+airborne()
+ground()
+tas_trace_stop
+quit

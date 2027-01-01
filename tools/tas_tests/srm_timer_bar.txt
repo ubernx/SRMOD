@@ -1,0 +1,9 @@
+@timeout 300
+@wait_menu
+srm_timer_dump menu
+start server(tas_test_bar/single/alife/load) client(localhost)
+@wait_script
+@wait_frames 2
+srm_timer_dump after
+@flush
+quit

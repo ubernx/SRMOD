@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Exe sources of the srm demo system, area "Play": the reader interval, the frame host and the 2D list player (P22).
+       Imported by XR_3DA.vcxproj (design 2026-12-14-srm-demos, C.1): a package adds its exe sources here and never
+       edits the project file. One ClCompile per file, with a path from this folder, for example
+
+         <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmExample.cpp" />
+
+       An engine-typed file (it includes "stdafx.h" first) uses the project's precompiled header and needs nothing
+       more. A pure file (standard library only) needs
+
+           <PrecompiledHeader>NotUsing</PrecompiledHeader>
+           <LanguageStandard>stdcpp17</LanguageStandard>
+
+       inside its ClCompile element. Object files go to one folder: a new file needs a name no other source of the
+       exe has. -->
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmFrameHost.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmSoftMissing.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmDraw2DPlay.cpp">
+      <DisableSpecificWarnings>4995;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmDraw2DExpand.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmReaderInterval.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)dev\SrmPaceMap.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+  </ItemGroup>
+</Project>

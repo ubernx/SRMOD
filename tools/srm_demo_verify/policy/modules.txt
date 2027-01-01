@@ -1,0 +1,33 @@
+# Modules known to be harmless (spec F.8, rule X11): <module name> [<sha256>]
+# The game folder's own modules. A release take compares them with its certificate first, which names every DLL that the release
+# ships; these lines keep them out of the list of unknown modules in a take without a signed certificate (X11 says so).
+XR_3DA.exe
+xrCore.dll
+xrCDB.dll
+xrCPU_Pipe.dll
+xrGame.dll
+xrGameSpy.dll
+xrLUA.dll
+xrNetServer.dll
+xrParticles.dll
+xrRender_R1.dll
+xrRender_R2.dll
+xrSound.dll
+xrXMLParser.dll
+xrD3D9-Null.dll
+ode.dll
+DXT.dll
+# Files of the game 1.0000 in bin\, by hash: their names alone would accept any file that took their place. (OpenAL32.dll
+# and wrap_oal.dll must have one: a proxy DLL takes their place, F.2.)
+BugTrap.dll 819512e188f40afff533fbd7730288b13b91383c355a509fbefb6280e4c5c41a
+OpenAL32.dll fa4a775aa07b06815c46ee26ca46ff35881443256af3a17a1b53175c283cd2fd
+wrap_oal.dll 191dd6a70442265a215ffd356758fdbbbd89cb327f2a164ff07312ef911564d9
+eax.dll e56ee2d67bfeebbbcaa154b61e0ef248b0a25d6a1e65450f0ed86231d1768e1c
+dbghelp.dll 8f20f178991501542d542c8d613b036a15cd55370697aa82c0f7800ff4fbcc4e
+d3dx9_31.dll e2065619fe6eb0034833b1dc0369deb4a6edc3110e38a1132eeafcf430c578a5
+msvcp71.dll df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b
+msvcr71.dll 8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe
+# The mod builds its own OpenAL32.dll. The certificate of a release names it. For developer takes the build adds the line of the DLL
+# it made to the copy of this file beside the exe (SrmPolicyFolder.targets, which prints the path of that copy): take the lists
+# from there and not from here.
+# An overlay or a capture program brings modules of its own. They are listed: add a line when one is known.

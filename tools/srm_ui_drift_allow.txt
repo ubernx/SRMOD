@@ -1,0 +1,654 @@
+# Wanted differences between the srm toolkit and the TAS editor files it was copied from.
+# Read by tools/srm_ui_drift_check.py, which describes the format. Lines of the origin (-) stand here
+# after the replacement of the names.
+
+[xrGame/srm_ui/SrmUiTheme.h]
+# a note on the constants of the TAS panels, which are kept unchanged
+@@
++// The sections for panels, timeline, inspector, palette, world layer, shell and statistics came with
++// the copy from the TAS editor; the TasEd files that their comments name exist only there.
+
+[xrGame/srm_ui/SrmUiGeometry.h]
+# no script grammar, no model: BoxFromZone, ClosestSample and PathTangentYaw are cut (spec C.4)
+@@
+-#include "TASScriptGrammar.h"
+-
+-namespace srmui {
+-
+-class IEditorModel;
++
++namespace srmui {
+
+# no script grammar, no model: BoxFromZone, ClosestSample and PathTangentYaw are cut (spec C.4)
+@@
+-// The box of a replayer zone: its half-axes are the zone's axes (length, height, width) times its
+-// extents, as tasg::ZoneSegmentIntersects measures them.
+-SBox  BoxFromZone(const tasg::SZone& zone);
+-
+-// The sample of the model's predicted path that is drawn nearest to the pointer: the pointer is
+-// where origin + dir projects; samples behind the eye are skipped. The nearest on screen within
+-// max_pixels wins, the nearer to the eye of two at the same distance. -1 when there is none.
+-int   ClosestSample(const IEditorModel& model, const SVec& origin, const SVec& dir, float max_pixels, const SMat4& view_proj, float w, float h);
+-// The direction of travel at a tick in the ground plane, as the script measures yaw (0 along +z,
+-// positive towards +x): from the samples around it that are apart, else from the velocity, else
+-// the look of the sample. 0 for a path without samples.
+-void  PathTangentYaw(const IEditorModel& model, size_t tick, float& out_yaw_deg);
+-
+
+[xrGame/srm_ui/SrmUiGeometry.inl]
+# no model
+@@
+-#include "TasEdModel.h"
+
+# BoxFromZone, ClosestSample, PathTangentYaw and its TangentYaw are cut (spec C.4)
+@@
+-SBox BoxFromZone(const tasg::SZone& zone)
+-{
+-	using namespace geometry_detail;
+-	SBox box;
+-	box.center = Make(zone.center.x, zone.center.y, zone.center.z);
+-	box.half_axis[0] = Scale(Make(zone.axis_length.x, zone.axis_length.y, zone.axis_length.z), zone.extents.x);
+-	box.half_axis[1] = Scale(Make(zone.axis_height.x, zone.axis_height.y, zone.axis_height.z), zone.extents.y);
+-	box.half_axis[2] = Scale(Make(zone.axis_width.x, zone.axis_width.y, zone.axis_width.z), zone.extents.z);
+-	return box;
+-}
+-
+-// ---------------------------------------------------------------------------------------------
+-// The path
+-// ---------------------------------------------------------------------------------------------
+-int ClosestSample(const IEditorModel& model, const SVec& origin, const SVec& dir, float max_pixels, const SMat4& view_proj, float w, float h)
+-{
+-	using namespace geometry_detail;
+-	float px, py, pd;
+-	if (!Project(view_proj, Add(origin, dir), w, h, px, py, pd)) return -1;
+-	const size_t count = model.SampleCount();
+-	int best = -1;
+-	float best_d2 = max_pixels * max_pixels, best_depth = FLT_MAX;
+-	for (size_t i = 0; i < count; ++i)
+-	{
+-		const SSample& s = model.Sample(i);
+-		float x, y, depth;
+-		if (!Project(view_proj, Make(s.pos[0], s.pos[1], s.pos[2]), w, h, x, y, depth) || depth < 0) continue;
+-		const float d2 = (x - px) * (x - px) + (y - py) * (y - py);
+-		if (d2 > best_d2 || (d2 == best_d2 && depth >= best_depth)) continue;
+-		best = (int)i; best_d2 = d2; best_depth = depth;
+-	}
+-	return best;
+-}
+-
+-namespace geometry_detail {
+-
+-// The rule of PathTangentYaw on any samples: sample(i), for i from first to count - 1, gives a
+-// reference to something with pos, vel and yaw as SSample has them (the world layer also reads the
+-// path a drag noted at its press with it). tick lies from first to count - 1.
+-template <class TSamples> inline float TangentYaw(const TSamples& sample, size_t first, size_t count, size_t tick)
+-{
+-	const size_t kReach = 50;                // ticks searched on either side for a point that is apart
+-	const float kApart = 1e-3f;              // metres in the ground plane
+-	const auto& at = sample(tick);
+-	size_t before = tick, after = tick;
+-	for (size_t k = 1; k <= kReach && tick >= first + k; ++k)
+-	{
+-		const auto& s = sample(tick - k);
+-		if (fabsf(s.pos[0] - at.pos[0]) + fabsf(s.pos[2] - at.pos[2]) > kApart) { before = tick - k; break; }
+-	}
+-	for (size_t k = 1; k <= kReach && tick + k < count; ++k)
+-	{
+-		const auto& s = sample(tick + k);
+-		if (fabsf(s.pos[0] - at.pos[0]) + fabsf(s.pos[2] - at.pos[2]) > kApart) { after = tick + k; break; }
+-	}
+-	const auto& a = sample(before);
+-	const auto& b = sample(after);
+-	const float dx = b.pos[0] - a.pos[0], dz = b.pos[2] - a.pos[2];
+-	if (fabsf(dx) + fabsf(dz) > kApart) return YawFromDirection(dx, dz);
+-	if (fabsf(at.vel[0]) + fabsf(at.vel[2]) > kApart) return YawFromDirection(at.vel[0], at.vel[2]);
+-	return WrapDegrees((float)(at.yaw * (180 / kPi)));
+-}
+-
+-struct SModelSamples { const IEditorModel* model; const SSample& operator()(size_t i) const { return model->Sample(i); } };
+-
+-}   // namespace geometry_detail
+-
+-void PathTangentYaw(const IEditorModel& model, size_t tick, float& out_yaw_deg)
+-{
+-	const size_t count = model.SampleCount();
+-	out_yaw_deg = 0;
+-	if (count == 0) return;
+-	if (tick >= count) tick = count - 1;
+-	const geometry_detail::SModelSamples samples = { &model };
+-	out_yaw_deg = geometry_detail::TangentYaw(samples, 0, count, tick);
+-}
+-
+
+[xrGame/srm_ui/SrmUiKeys.h]
+# the caller gives the actions as a table
+@@
+-// The editor's own key table (spec 15 and 21.7 X12): actions with two key slots each, key names as
+-// the engine's bind command spells them (the table in xr_3da/xrGame/xr_level_controller.cpp).
++// An editor's own key table: actions with two key slots each, key names as the engine's bind command
++// spells them (the table in xr_3da/xrGame/xr_level_controller.cpp). The caller owns the list of
++// actions (SActionTable) and gives it to every function; an action is its index in that list.
+
+# mouse2 belongs to the action marked look
+@@
+-// are fixed and cannot be bound. The mouse buttons have fixed roles (spec X12): mouse1 and mouse3
+-// cannot be bound, mouse2 only to Look. The file is one line
++// are fixed and cannot be bound. The mouse buttons have fixed roles: mouse1 and mouse3 cannot be
++// bound, mouse2 only to the action marked look. The file is one line
+
+# the key table grows with the action table
+@@
+-#include <string>
++#include <array>
++#include <string>
++#include <vector>
+
+# the list of actions is cut, every function takes the action table
+@@
+-enum EEditorAction { eActFlyForward = 0, eActFlyBack, eActFlyLeft, eActFlyRight, eActFlyUp, eActFlyDown, eActFlyFast, eActLook, eActFocus,
+-	eActCameraFree, eActCameraFollow, eActCameraFirstPerson, eActCameraTop, eActToggleSnap, eActNextSnap, eActToggleOutline, eActToggleInspector, eActToggleStats,
+-	eActTogglePalette, eActHidePanels, eActPlayPause, eActStepForward, eActStepBack, eActStep10Forward, eActStep10Back, eActNextNode, eActPrevNode, eActToStart, eActToEnd,
+-	eActLiveRun, eActDelete, eActUndo, eActRedo, eActSave, eActCopy, eActPaste, eActDuplicate,
+-	eActInsertGate, eActInsertTimer, eActAddJump, eActAddStrafeJump, eActToggleStrafebot, eActToggleForward, eActToggleBack, eActToggleLeft, eActToggleRight,
+-	eActYawFineMinus, eActYawFinePlus, eActYawCoarseMinus, eActYawCoarsePlus, eActTimerMinus, eActTimerPlus, eActStopReturn, eActPlayFromSelection, eActLoopSelection,
+-	eActVerify, eActSelectAll,
+-	// Camera bookmarks (spec 11.7, plan 3 Task 24): recall a bookmark (F1 to F4), and save the camera as one (Ctrl+F1 to Ctrl+F4).
+-	eActBookmarkLoad1, eActBookmarkLoad2, eActBookmarkLoad3, eActBookmarkLoad4, eActBookmarkSave1, eActBookmarkSave2, eActBookmarkSave3, eActBookmarkSave4,
+-	eActCount };    // defaults for the second block: spec X12
+-struct SActionInfo { const char* id; const char* title; bool ctrl; bool hold; const char* default_primary; const char* default_secondary; };   // key names as the game's bind command uses them (kW, kSPACE, mouse2, ...)
+-const SActionInfo& ActionInfo(EEditorAction a);                    // an action out of range has an empty description
+-struct SKeyTable { std::string key[eActCount][2]; std::string console_key = "kGRAVE"; };   // console_key: the engine name of the key bound to the console; not part of the key file
+-
+-void DefaultKeys(SKeyTable& out);                                   // the table of spec 15
+-// Starts from the defaults. FALSE when the text holds no binding at all; out then holds the defaults.
+-bool ParseKeys(const std::string& file_text, SKeyTable& out);       // lines "action primary [secondary]"; unknown actions and names are skipped
+-std::string WriteKeys(const SKeyTable& table);
+-// key_name in any case; 0 or "" empties the slot; an unknown name, slot or action changes nothing.
+-// Refused: kESCAPE, table.console_key, mouse1, mouse3, and mouse2 for every action but Look.
+-void BindKey(SKeyTable& table, EEditorAction a, int slot, const char* key_name);   // a key belongs to one action of the group: binding moves it; Esc and the console key are refused
+-// A Ctrl key bound to an action does it whatever ctrl_down says.
+-int  ActionForKey(const SKeyTable& table, const char* key_name, bool ctrl_down);   // -1 when none; actions with ctrl need it, the others must not have it
++struct SActionInfo { const char* id; const char* title; bool ctrl; bool hold; const char* default_primary; const char* default_secondary; bool look; };   // key names as the game's bind command uses them (kW, kSPACE, mouse2, ...); look: the action that may have mouse2
++struct SActionTable { const SActionInfo* actions; int count; const char* file_title; };   // ids are single words, different in any case; file_title: the comment on the first line of the key file, one line
++const SActionInfo& ActionInfo(const SActionTable& actions, int a);  // an action out of range has an empty description
++// Made by DefaultKeys or ParseKeys: one entry of key for each action. With a table of another size BindKey does nothing and ActionForKey finds nothing.
++struct SKeyTable { std::vector<std::array<std::string, 2> > key; std::string console_key = "kGRAVE"; };   // console_key: the engine name of the key bound to the console; not part of the key file
++
++void DefaultKeys(const SActionTable& actions, SKeyTable& out);      // leaves console_key alone
++// Starts from the defaults. FALSE when the text holds no binding at all; out then holds the defaults.
++bool ParseKeys(const SActionTable& actions, const std::string& file_text, SKeyTable& out);       // lines "action primary [secondary]"; unknown actions and names are skipped
++std::string WriteKeys(const SActionTable& actions, const SKeyTable& table);
++// key_name in any case; 0 or "" empties the slot; an unknown name, slot or action changes nothing.
++// Refused: kESCAPE, table.console_key, mouse1, mouse3, and mouse2 for every action that is not marked look.
++void BindKey(const SActionTable& actions, SKeyTable& table, int a, int slot, const char* key_name);   // a key belongs to one action of the group: binding moves it; Esc and the console key are refused
++// A Ctrl key bound to an action does it whatever ctrl_down says.
++int  ActionForKey(const SActionTable& actions, const SKeyTable& table, const char* key_name, bool ctrl_down);   // -1 when none; actions with ctrl need it, the others must not have it
+
+[xrGame/srm_ui/SrmUiKeys.inl]
+# the list of actions is cut
+@@
+-// Defaults: spec 15 and spec 21.7 X12, in the order of EEditorAction; the camera bookmarks of plan 3 Task 24 last.
+-const SActionInfo kActions[eActCount] = {
+-	{ "fly_forward", "Fly forward", false, true, "kW", "" },
+-	{ "fly_back", "Fly back", false, true, "kS", "" },
+-	{ "fly_left", "Fly left", false, true, "kA", "" },
+-	{ "fly_right", "Fly right", false, true, "kD", "" },
+-	{ "fly_up", "Fly up", false, true, "kE", "" },
+-	{ "fly_down", "Fly down", false, true, "kQ", "" },
+-	{ "fly_fast", "Fly fast", false, true, "kLSHIFT", "" },
+-	{ "look", "Look", false, true, "mouse2", "" },
+-	{ "focus", "Focus selection", false, false, "kF", "" },
+-	{ "camera_free", "Free camera", false, false, "k1", "" },
+-	{ "camera_follow", "Follow camera", false, false, "k2", "" },
+-	{ "camera_first_person", "First person camera", false, false, "k3", "" },
+-	{ "camera_top", "Top camera", false, false, "k4", "" },
+-	{ "toggle_snap", "Toggle snapping", false, false, "kG", "" },
+-	{ "next_snap", "Next snap mode", false, false, "kH", "" },
+-	{ "toggle_outline", "Toggle outline", false, false, "kO", "" },
+-	{ "toggle_inspector", "Toggle inspector", false, false, "kI", "" },
+-	{ "toggle_stats", "Toggle statistics", false, false, "kU", "" },
+-	{ "toggle_palette", "Toggle palette", false, false, "kP", "" },
+-	{ "hide_panels", "Hide all panels", false, false, "kTAB", "" },
+-	{ "play_pause", "Play or pause", false, false, "kSPACE", "" },
+-	{ "step_forward", "Step forward", false, false, "kRIGHT", "" },
+-	{ "step_back", "Step back", false, false, "kLEFT", "" },
+-	{ "step10_forward", "Step 10 forward", false, false, "kUP", "" },
+-	{ "step10_back", "Step 10 back", false, false, "kDOWN", "" },
+-	{ "next_node", "Next node", false, false, "kNEXT", "" },
+-	{ "prev_node", "Previous node", false, false, "kPRIOR", "" },
+-	{ "to_start", "To start", false, false, "kHOME", "" },
+-	{ "to_end", "To end", false, false, "kEND", "" },
+-	{ "live_run", "Live run", false, false, "kF5", "" },
+-	{ "delete", "Delete", false, false, "kDELETE", "" },
+-	{ "undo", "Undo", true, false, "kZ", "" },
+-	{ "redo", "Redo", true, false, "kY", "" },
+-	{ "save", "Save", true, false, "kS", "" },
+-	{ "copy", "Copy", true, false, "kC", "" },
+-	{ "paste", "Paste", true, false, "kV", "" },
+-	{ "duplicate", "Duplicate", true, false, "kD", "" },
+-	{ "insert_gate", "Insert gate", false, false, "kT", "" },
+-	{ "insert_timer", "Insert timer", false, false, "kY", "" },
+-	{ "add_jump", "Add jump", false, false, "kJ", "" },
+-	{ "add_strafe_jump", "Add strafe jump", false, false, "kK", "" },
+-	{ "toggle_strafebot", "Toggle strafebot", false, false, "kB", "" },
+-	{ "toggle_forward", "Toggle forward", false, false, "kNUMPAD8", "" },
+-	{ "toggle_back", "Toggle back", false, false, "kNUMPAD5", "" },
+-	{ "toggle_left", "Toggle left", false, false, "kNUMPAD4", "" },
+-	{ "toggle_right", "Toggle right", false, false, "kNUMPAD6", "" },
+-	{ "yaw_fine_minus", "Yaw fine minus", false, false, "kCOMMA", "" },
+-	{ "yaw_fine_plus", "Yaw fine plus", false, false, "kPERIOD", "" },
+-	{ "yaw_coarse_minus", "Yaw coarse minus", false, false, "kLBRACKET", "" },
+-	{ "yaw_coarse_plus", "Yaw coarse plus", false, false, "kRBRACKET", "" },
+-	{ "timer_minus", "Timer minus one tick", false, false, "kSUBTRACT", "" },
+-	{ "timer_plus", "Timer plus one tick", false, false, "kADD", "" },
+-	{ "stop_return", "Stop and return", false, false, "kBACK", "" },
+-	{ "play_from_selection", "Play from selection", false, false, "kRETURN", "" },
+-	{ "loop_selection", "Loop selection", false, false, "kL", "" },
+-	{ "verify", "Verify", false, false, "kF6", "" },
+-	{ "select_all", "Select all", true, false, "kA", "" },
+-	{ "camera_bookmark_1", "Camera bookmark 1", false, false, "kF1", "" },
+-	{ "camera_bookmark_2", "Camera bookmark 2", false, false, "kF2", "" },
+-	{ "camera_bookmark_3", "Camera bookmark 3", false, false, "kF3", "" },
+-	{ "camera_bookmark_4", "Camera bookmark 4", false, false, "kF4", "" },
+-	{ "save_camera_bookmark_1", "Save camera bookmark 1", true, false, "kF1", "" },
+-	{ "save_camera_bookmark_2", "Save camera bookmark 2", true, false, "kF2", "" },
+-	{ "save_camera_bookmark_3", "Save camera bookmark 3", true, false, "kF3", "" },
+-	{ "save_camera_bookmark_4", "Save camera bookmark 4", true, false, "kF4", "" } };
+-
+-const SActionInfo kNoAction = { "", "", false, false, "", "" };
++const SActionInfo kNoAction = { "", "", false, false, "", "", false };
+
+# mouse2 by the mark look; actions from the table
+@@
+-// The mouse buttons keep their roles (spec X12): mouse1 and mouse3 are never bound, mouse2 only to Look.
+-inline bool MouseRefused(int action, const char* engine_name)
+-{
+-	if (!strcmp(engine_name, "mouse1") || !strcmp(engine_name, "mouse3")) return true;
+-	return !strcmp(engine_name, "mouse2") && action != eActLook;
+-}
+-
+-inline int ActionById(const std::string& id)
+-{
+-	for (int a = 0; a < eActCount; ++a)
+-		if (SameWord(id.c_str(), kActions[a].id)) return a;
++// The mouse buttons keep their roles: mouse1 and mouse3 are never bound, mouse2 only to look.
++inline bool MouseRefused(const SActionInfo& action, const char* engine_name)
++{
++	if (!strcmp(engine_name, "mouse1") || !strcmp(engine_name, "mouse3")) return true;
++	return !strcmp(engine_name, "mouse2") && !action.look;
++}
++
++inline int ActionById(const SActionTable& actions, const std::string& id)
++{
++	for (int a = 0; a < actions.count; ++a)
++		if (SameWord(id.c_str(), actions.actions[a].id)) return a;
+
+# actions from the table; a key table of another size is refused
+@@
+-}   // namespace keys_detail
+-
+-const SActionInfo& ActionInfo(EEditorAction a)
+-{
+-	if (a < 0 || a >= eActCount) return keys_detail::kNoAction;
+-	return keys_detail::kActions[a];
+-}
+-
+-void DefaultKeys(SKeyTable& out)
+-{
+-	for (int a = 0; a < eActCount; ++a)
+-	{
+-		out.key[a][0] = keys_detail::kActions[a].default_primary;
+-		out.key[a][1] = keys_detail::kActions[a].default_secondary;
++inline bool Fits(const SActionTable& actions, const SKeyTable& table) { return table.key.size() == (size_t)actions.count; }
++
++}   // namespace keys_detail
++
++const SActionInfo& ActionInfo(const SActionTable& actions, int a)
++{
++	if (a < 0 || a >= actions.count) return keys_detail::kNoAction;
++	return actions.actions[a];
++}
++
++void DefaultKeys(const SActionTable& actions, SKeyTable& out)
++{
++	out.key.resize(actions.count);
++	for (int a = 0; a < actions.count; ++a)
++	{
++		out.key[a][0] = actions.actions[a].default_primary;
++		out.key[a][1] = actions.actions[a].default_secondary;
+
+# actions from the table
+@@
+-void BindKey(SKeyTable& table, EEditorAction a, int slot, const char* key_name)
+-{
+-	using namespace keys_detail;
+-	if (a < 0 || a >= eActCount || slot < 0 || slot > 1) return;
+-	if (!key_name || !key_name[0]) { table.key[a][slot].clear(); return; }
+-	const char* name = KeyName(key_name);
+-	if (!name || Fixed(table, name) || MouseRefused(a, name)) return;
+-	// Within the set of this action (with Ctrl or without) the key leaves every other slot.
+-	for (int b = 0; b < eActCount; ++b)
+-		if (kActions[b].ctrl == kActions[a].ctrl)
++void BindKey(const SActionTable& actions, SKeyTable& table, int a, int slot, const char* key_name)
++{
++	using namespace keys_detail;
++	if (!Fits(actions, table) || a < 0 || a >= actions.count || slot < 0 || slot > 1) return;
++	if (!key_name || !key_name[0]) { table.key[a][slot].clear(); return; }
++	const char* name = KeyName(key_name);
++	if (!name || Fixed(table, name) || MouseRefused(actions.actions[a], name)) return;
++	// Within the set of this action (with Ctrl or without) the key leaves every other slot.
++	for (int b = 0; b < actions.count; ++b)
++		if (actions.actions[b].ctrl == actions.actions[a].ctrl)
+
+# actions from the table
+@@
+-int ActionForKey(const SKeyTable& table, const char* key_name, bool ctrl_down)
++int ActionForKey(const SActionTable& actions, const SKeyTable& table, const char* key_name, bool ctrl_down)
+
+# actions from the table
+@@
+-	if (!name || Fixed(table, name)) return -1;
+-	const bool ctrl_key = !strcmp(name, "kLCONTROL") || !strcmp(name, "kRCONTROL");   // not its own modifier
+-	for (int a = 0; a < eActCount; ++a)
+-		if (ctrl_key || kActions[a].ctrl == ctrl_down)
++	if (!name || !Fits(actions, table) || Fixed(table, name)) return -1;
++	const bool ctrl_key = !strcmp(name, "kLCONTROL") || !strcmp(name, "kRCONTROL");   // not its own modifier
++	for (int a = 0; a < actions.count; ++a)
++		if (ctrl_key || actions.actions[a].ctrl == ctrl_down)
+
+# actions from the table
+@@
+-bool ParseKeys(const std::string& file_text, SKeyTable& out)
+-{
+-	using namespace keys_detail;
+-	DefaultKeys(out);
++bool ParseKeys(const SActionTable& actions, const std::string& file_text, SKeyTable& out)
++{
++	using namespace keys_detail;
++	DefaultKeys(actions, out);
+
+# actions from the table
+@@
+-		const int a = ActionById(word[0]);
++		const int a = ActionById(actions, word[0]);
+
+# actions from the table
+@@
+-			if (name) BindKey(out, (EEditorAction)a, slot, name);    // anything else: the slot keeps its key
+-		}
+-	}
+-	if (!any) DefaultKeys(out);
++			if (name) BindKey(actions, out, a, slot, name);    // anything else: the slot keeps its key
++		}
++	}
++	if (!any) DefaultKeys(actions, out);
+
+# actions from the table
+@@
+-std::string WriteKeys(const SKeyTable& table)
+-{
+-	std::string text = "; demo editor key bindings: action primary [secondary], key names as for bind\r\n";
+-	for (int a = 0; a < eActCount; ++a)
+-	{
+-		text += keys_detail::kActions[a].id;
++std::string WriteKeys(const SActionTable& actions, const SKeyTable& table)
++{
++	std::string text = std::string("; ") + actions.file_title + ": action primary [secondary], key names as for bind\r\n";
++	for (int a = 0; a < actions.count && keys_detail::Fits(actions, table); ++a)
++	{
++		text += actions.actions[a].id;
+
+[tests/srm_ui_test.cpp]
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24)
+@@
++#include <float.h>
+
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24)
+@@
++#ifdef SRM_TEST_X87_24
++	_control87(_PC_24, _MCW_PC);          // the arithmetic of the game
++#endif
+
+[tests/srm_widgets_test.cpp]
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24)
+@@
++#include <float.h>
+
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24)
+@@
++#ifdef SRM_TEST_X87_24
++	_control87(_PC_24, _MCW_PC);          // the arithmetic of the game
++#endif
+
+[tests/srm_math_test.cpp]
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24)
+@@
++#include <float.h>
+
+# the world draw list is tested here
+@@
++#include "xrGame/srm_ui/SrmUiWorldDraw.inl"
+
+# the action table of the test, and the functions bound to it
+@@
+-// The defaults of spec 15 and of spec 21.7 X12, in the order of EEditorAction, and the camera bookmarks of plan 3 Task 24.
++// An action table to test with, and the functions under their short names for that table.
++enum EEditorAction { eActFlyForward = 0, eActFlyBack, eActFlyLeft, eActFlyRight, eActFlyUp, eActFlyDown, eActFlyFast, eActLook, eActFocus,
++	eActCameraFree, eActCameraFollow, eActCameraFirstPerson, eActCameraTop, eActToggleSnap, eActNextSnap, eActToggleOutline, eActToggleInspector, eActToggleStats,
++	eActTogglePalette, eActHidePanels, eActPlayPause, eActStepForward, eActStepBack, eActStep10Forward, eActStep10Back, eActNextNode, eActPrevNode, eActToStart, eActToEnd,
++	eActLiveRun, eActDelete, eActUndo, eActRedo, eActSave, eActCopy, eActPaste, eActDuplicate,
++	eActInsertGate, eActInsertTimer, eActAddJump, eActAddMark, eActToggleMark, eActToggleForward, eActToggleBack, eActToggleLeft, eActToggleRight,
++	eActYawFineMinus, eActYawFinePlus, eActYawCoarseMinus, eActYawCoarsePlus, eActTimerMinus, eActTimerPlus, eActStopReturn, eActPlayFromSelection, eActLoopSelection,
++	eActVerify, eActSelectAll,
++	eActBookmarkLoad1, eActBookmarkLoad2, eActBookmarkLoad3, eActBookmarkLoad4, eActBookmarkSave1, eActBookmarkSave2, eActBookmarkSave3, eActBookmarkSave4,
++	eActCount };
++static const SActionInfo kActions[eActCount] = {
++	{ "fly_forward", "Fly forward", false, true, "kW", "" },
++	{ "fly_back", "Fly back", false, true, "kS", "" },
++	{ "fly_left", "Fly left", false, true, "kA", "" },
++	{ "fly_right", "Fly right", false, true, "kD", "" },
++	{ "fly_up", "Fly up", false, true, "kE", "" },
++	{ "fly_down", "Fly down", false, true, "kQ", "" },
++	{ "fly_fast", "Fly fast", false, true, "kLSHIFT", "" },
++	{ "look", "Look", false, true, "mouse2", "", true },
++	{ "focus", "Focus selection", false, false, "kF", "" },
++	{ "camera_free", "Free camera", false, false, "k1", "" },
++	{ "camera_follow", "Follow camera", false, false, "k2", "" },
++	{ "camera_first_person", "First person camera", false, false, "k3", "" },
++	{ "camera_top", "Top camera", false, false, "k4", "" },
++	{ "toggle_snap", "Toggle snapping", false, false, "kG", "" },
++	{ "next_snap", "Next snap mode", false, false, "kH", "" },
++	{ "toggle_outline", "Toggle outline", false, false, "kO", "" },
++	{ "toggle_inspector", "Toggle inspector", false, false, "kI", "" },
++	{ "toggle_stats", "Toggle statistics", false, false, "kU", "" },
++	{ "toggle_palette", "Toggle palette", false, false, "kP", "" },
++	{ "hide_panels", "Hide all panels", false, false, "kTAB", "" },
++	{ "play_pause", "Play or pause", false, false, "kSPACE", "" },
++	{ "step_forward", "Step forward", false, false, "kRIGHT", "" },
++	{ "step_back", "Step back", false, false, "kLEFT", "" },
++	{ "step10_forward", "Step 10 forward", false, false, "kUP", "" },
++	{ "step10_back", "Step 10 back", false, false, "kDOWN", "" },
++	{ "next_node", "Next node", false, false, "kNEXT", "" },
++	{ "prev_node", "Previous node", false, false, "kPRIOR", "" },
++	{ "to_start", "To start", false, false, "kHOME", "" },
++	{ "to_end", "To end", false, false, "kEND", "" },
++	{ "live_run", "Live run", false, false, "kF5", "" },
++	{ "delete", "Delete", false, false, "kDELETE", "" },
++	{ "undo", "Undo", true, false, "kZ", "" },
++	{ "redo", "Redo", true, false, "kY", "" },
++	{ "save", "Save", true, false, "kS", "" },
++	{ "copy", "Copy", true, false, "kC", "" },
++	{ "paste", "Paste", true, false, "kV", "" },
++	{ "duplicate", "Duplicate", true, false, "kD", "" },
++	{ "insert_gate", "Insert gate", false, false, "kT", "" },
++	{ "insert_timer", "Insert timer", false, false, "kY", "" },
++	{ "add_jump", "Add jump", false, false, "kJ", "" },
++	{ "add_mark", "Add mark", false, false, "kK", "" },
++	{ "toggle_mark", "Toggle mark", false, false, "kB", "" },
++	{ "toggle_forward", "Toggle forward", false, false, "kNUMPAD8", "" },
++	{ "toggle_back", "Toggle back", false, false, "kNUMPAD5", "" },
++	{ "toggle_left", "Toggle left", false, false, "kNUMPAD4", "" },
++	{ "toggle_right", "Toggle right", false, false, "kNUMPAD6", "" },
++	{ "yaw_fine_minus", "Yaw fine minus", false, false, "kCOMMA", "" },
++	{ "yaw_fine_plus", "Yaw fine plus", false, false, "kPERIOD", "" },
++	{ "yaw_coarse_minus", "Yaw coarse minus", false, false, "kLBRACKET", "" },
++	{ "yaw_coarse_plus", "Yaw coarse plus", false, false, "kRBRACKET", "" },
++	{ "timer_minus", "Timer minus one tick", false, false, "kSUBTRACT", "" },
++	{ "timer_plus", "Timer plus one tick", false, false, "kADD", "" },
++	{ "stop_return", "Stop and return", false, false, "kBACK", "" },
++	{ "play_from_selection", "Play from selection", false, false, "kRETURN", "" },
++	{ "loop_selection", "Loop selection", false, false, "kL", "" },
++	{ "verify", "Verify", false, false, "kF6", "" },
++	{ "select_all", "Select all", true, false, "kA", "" },
++	{ "camera_bookmark_1", "Camera bookmark 1", false, false, "kF1", "" },
++	{ "camera_bookmark_2", "Camera bookmark 2", false, false, "kF2", "" },
++	{ "camera_bookmark_3", "Camera bookmark 3", false, false, "kF3", "" },
++	{ "camera_bookmark_4", "Camera bookmark 4", false, false, "kF4", "" },
++	{ "save_camera_bookmark_1", "Save camera bookmark 1", true, false, "kF1", "" },
++	{ "save_camera_bookmark_2", "Save camera bookmark 2", true, false, "kF2", "" },
++	{ "save_camera_bookmark_3", "Save camera bookmark 3", true, false, "kF3", "" },
++	{ "save_camera_bookmark_4", "Save camera bookmark 4", true, false, "kF4", "" } };
++static const SActionTable kTable = { kActions, eActCount, "Test key bindings" };
++static const SActionInfo& ActionInfo(int a) { return ActionInfo(kTable, a); }
++static void DefaultKeys(SKeyTable& out) { DefaultKeys(kTable, out); }
++static bool ParseKeys(const std::string& file_text, SKeyTable& out) { return ParseKeys(kTable, file_text, out); }
++static std::string WriteKeys(const SKeyTable& table) { return WriteKeys(kTable, table); }
++static void BindKey(SKeyTable& table, int a, int slot, const char* key_name) { BindKey(kTable, table, a, slot, key_name); }
++static int ActionForKey(const SKeyTable& table, const char* key_name, bool ctrl_down) { return ActionForKey(kTable, table, key_name, ctrl_down); }
++
++// The defaults, in the order of EEditorAction.
+
+# neutral names for two actions
+@@
+-	"kT", "kY", "kJ", "kK", "kB", "kNUMPAD8", "kNUMPAD5", "kNUMPAD4", "kNUMPAD6",                     // insert gate, timer; add jump, strafe jump; strafebot; toggle forward, back, left, right
++	"kT", "kY", "kJ", "kK", "kB", "kNUMPAD8", "kNUMPAD5", "kNUMPAD4", "kNUMPAD6",                     // insert gate, timer; add jump, mark; toggle mark; toggle forward, back, left, right
+
+# the game's 24 bit x87 arithmetic for the second build of the test (SRM_TEST_X87_24); tests of the caller's action table and of the world draw list
+@@
+-int main()
+-{
++// The table of actions is the caller's: its size, its file title and which action may have mouse2.
++static void action_table_is_the_callers()
++{
++	static const SActionInfo two[] = { { "turn", "Turn", false, true, "kX", "" }, { "aim", "Aim", false, true, "mouse2", "kY", true } };
++	static const SActionTable actions = { two, 2, "Two keys" };
++	SKeyTable table;
++	BindKey(actions, table, 0, 0, "kZ");                               // a table nobody filled: nothing happens
++	CHECK(table.key.empty() && ActionForKey(actions, table, "kX", false) == -1);
++	CHECK(WriteKeys(actions, table) == "; Two keys: action primary [secondary], key names as for bind\r\n");
++	DefaultKeys(actions, table);
++	CHECK(table.key.size() == 2 && ActionForKey(actions, table, "mouse2", false) == 1 && ActionForKey(actions, table, "kY", false) == 1);
++	CHECK(WriteKeys(actions, table) == "; Two keys: action primary [secondary], key names as for bind\r\nturn kX\r\naim mouse2 kY\r\n");
++	BindKey(actions, table, 0, 1, "mouse2");
++	CHECK(table.key[0][1].empty() && table.key[1][0] == "mouse2");
++	CHECK(ParseKeys(actions, "aim kB\nfly_forward kW\n", table) && table.key.size() == 2 && table.key[1][0] == "kB" && table.key[1][1].empty());
++	// A table of other actions does not fit this one.
++	DefaultKeys(table);
++	BindKey(actions, table, 0, 0, "kZ");
++	CHECK(table.key[0][0] == "kW" && ActionForKey(actions, table, "kW", false) == -1);
++	CHECK(ActionInfo(actions, 1).look && ActionInfo(actions, 2).id[0] == 0 && ActionInfo(actions, -1).id[0] == 0);
++}
++
++// ---------------------------------------------------------------------------------------------
++// The 3D draw list
++// ---------------------------------------------------------------------------------------------
++static void world_list_keeps_its_passes_apart()
++{
++	CWorldDrawList list;
++	const ui::Color red = 0xFFFF0000, blue = 0x800000FF, clear = 0x00FFFFFF;
++	SVec low, high;
++	CHECK(!list.PassBounds(false, low, high) && list.VertexCount() == 0);
++	list.Tri(false, V(0, 0, 0), V(1, 0, 0), V(0, 2, 0), red);
++	list.Quad(true, V(0, 0, 5), V(3, 0, 5), V(3, 1, 5), V(0, 1, 5), blue);
++	list.Line(true, V(-1, 0, 5), V(0, 0, 5), red);
++	list.Tri(false, V(0, 0, 0), V(9, 0, 0), V(0, 9, 0), clear);        // nothing to see: not in the list
++	list.Line(false, V(0, 0, 0), V(9, 0, 0), clear);
++	CHECK(list.Tris(false).size() == 3 && list.Lines(false).empty() && list.Tris(true).size() == 6 && list.Lines(true).size() == 2 && list.VertexCount() == 11);
++	CHECK(list.CountColor(false, red) == 3 && list.CountColor(true, red) == 2 && list.CountColor(true, blue) == 6 && list.CountColor(false, blue) == 0);
++	CHECK(list.PassBounds(false, low, high) && close_to(low, V(0, 0, 0)) && close_to(high, V(1, 2, 0)));
++	CHECK(list.PassBounds(true, low, high) && close_to(low, V(-1, 0, 5)) && close_to(high, V(3, 1, 5)));
++	list.Clear();
++	CHECK(list.VertexCount() == 0);
++}
++
++int main()
++{
++#ifdef SRM_TEST_X87_24
++	_control87(_PC_24, _MCW_PC);          // the arithmetic of the game
++#endif
+
+# the two added tests
+@@
++	run("action_table_is_the_callers", action_table_is_the_callers);
++	run("world_list_keeps_its_passes_apart", world_list_keeps_its_passes_apart);
+
+[tests/srm_ui_preview.cpp]
+# the TAS editor's document and panels are not part of the copy
+@@
+-#include "../TASScriptGrammar.h"
+-#include "core/TasEdDocument.inl"
+-#include "core/TasEdPath.inl"
+-#include "core/TasEdNodeView.inl"
+-#include "core/TasEdViewState.inl"
+-#include "xrGame/srm_ui/SrmUiTimelineMath.inl"
+-#include "core/TasEdElements.inl"
+-#include "ui/TasEdLayout.inl"
+-#include "ui/TasEdTopBar.inl"
+-#include "ui/TasEdOutline.inl"
+-#include "ui/TasEdMenu.inl"
+-#include "core/TasEdProjectile.inl"
+-#include "ui/TasEdTimeline.inl"
+-#include "ui/TasEdInspector.inl"
+-#include "ui/TasEdPalette.inl"
++#include "xrGame/srm_ui/SrmUiTimelineMath.inl"
+
+# the TAS editor's document and panels are not part of the copy
+@@
+-#include "ui/TasEdWorldLayer.inl"
+-#include "ui/TasEdGizmo.inl"
+-#include "xrGame/srm_ui/SrmUiKeys.inl"
+-#include "core/TasEdStats.inl"
+-#include "ui/TasEdStatsPanel.inl"
+-#include "ui/TasEdShell.inl"
++#include "xrGame/srm_ui/SrmUiKeys.inl"
+
+# P26b2 (H.8): a field of a file name takes only the characters a file may have.
+[xrGame/srm_ui/SrmUiWidgets.h]
+@@ xrGame/tas_editor/ui/TasUiWidgets.h:45, copy:45
+-bool TextField(CContext& c, const SRect& r, const char* id, std::string& value, int max_chars, const char* placeholder = 0);   // TRUE when committed with Enter or by losing focus
++bool TextField(CContext& c, const SRect& r, const char* id, std::string& value, int max_chars, const char* placeholder = 0, bool file_name = false);   // TRUE when committed with Enter or by losing focus
++     // file_name: takes a-z 0-9 _ - only, capital letters become small ones
+
+[xrGame/srm_ui/SrmUiWidgets.inl]
+@@ xrGame/tas_editor/ui/TasUiWidgets.inl:187, copy:187
++inline bool AcceptFileName(char ch, const std::string&, int) { return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-'; }
++
+
+[xrGame/srm_ui/SrmUiWidgets.inl]
+@@ xrGame/tas_editor/ui/TasUiWidgets.inl:252, copy:254
++					if (accept == AcceptFileName && ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
+
+[xrGame/srm_ui/SrmUiWidgets.inl]
+@@ xrGame/tas_editor/ui/TasUiWidgets.inl:268, copy:271
++		if (accept == AcceptFileName && ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
+
+[xrGame/srm_ui/SrmUiWidgets.inl]
+@@ xrGame/tas_editor/ui/TasUiWidgets.inl:691, copy:695
+-bool TextField(CContext& c, const SRect& box, const char* name, std::string& value, int max_chars, const char* placeholder)
++bool TextField(CContext& c, const SRect& box, const char* name, std::string& value, int max_chars, const char* placeholder, bool file_name)
+
+[xrGame/srm_ui/SrmUiWidgets.inl]
+@@ xrGame/tas_editor/ui/TasUiWidgets.inl:714, copy:718
+-			EEdit edit = EditInput(c, AcceptAny, max_chars);
++			EEdit edit = EditInput(c, file_name ? AcceptFileName : AcceptAny, max_chars);
+
+[xrGame/srm_ui/SrmUiContext.h]
+# the demo editor opens one demo after another, each with a clock from 0
+@@
++	void ClearAnimations();                                                     // before SInput::time starts again
+
+[xrGame/srm_ui/SrmUiContext.inl]
+# as above
+@@
++void CContext::ClearAnimations() { m_animations.clear(); m_hot_since = 0; }
++

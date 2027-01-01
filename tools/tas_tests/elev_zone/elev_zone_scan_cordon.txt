@@ -1,0 +1,87 @@
+[tas_editor] floorscan r=40.0 tris=12346 exact=136 near=572 slope=2681
+[tas_editor] floorscan exact tri=314361 inr=1.911 tilt=0.000e+00 mtl=materials\wooden_board v=-237.7360,-16.8913,-151.4590;-232.1770,-16.8913,-151.3480;-232.7130,-16.8913,-159.0630
+[tas_editor] floorscan exact tri=314368 inr=1.709 tilt=0.000e+00 mtl=materials\wooden_board v=-243.5620,-16.8913,-158.6020;-243.5620,-16.8913,-152.0400;-238.8520,-16.8913,-155.9110
+[tas_editor] floorscan exact tri=314364 inr=1.388 tilt=0.000e+00 mtl=materials\wooden_board v=-236.0060,-16.8913,-159.0630;-243.5620,-16.8913,-159.2720;-238.8520,-16.8913,-155.9110
+[tas_editor] floorscan exact tri=292792 inr=1.289 tilt=0.000e+00 mtl=materials\wooden_board v=-222.5930,-17.2339,-156.7180;-215.6420,-17.2339,-156.7180;-215.7610,-17.2339,-160.0300
+[tas_editor] floorscan exact tri=292794 inr=1.263 tilt=0.000e+00 mtl=materials\wooden_board v=-222.4810,-17.2339,-160.0300;-222.5930,-17.2339,-156.7180;-215.7610,-17.2339,-160.0300
+[tas_editor] floorscan exact tri=314384 inr=1.122 tilt=0.000e+00 mtl=materials\wooden_board v=-238.8520,-16.8913,-154.6520;-241.9990,-16.8913,-151.4590;-237.7360,-16.8913,-151.4590
+[tas_editor] floorscan exact tri=428754 inr=1.121 tilt=0.000e+00 mtl=materials\wooden_board v=-212.0100,-23.1823,-121.9660;-212.1665,-23.1823,-127.7580;-214.8060,-23.1823,-122.7900
+[tas_editor] floorscan exact tri=314213 inr=1.020 tilt=0.000e+00 mtl=materials\wooden_board v=-240.1570,-20.0276,-156.3810;-242.9480,-20.0276,-156.3810;-241.1830,-20.0276,-151.9620
+[tas_editor] floorscan exact tri=314210 inr=1.008 tilt=0.000e+00 mtl=materials\wooden_board v=-241.1830,-20.0276,-151.9620;-237.8140,-20.0276,-153.3390;-240.1460,-20.0276,-155.5600
+[tas_editor] floorscan exact tri=301315 inr=1.005 tilt=0.000e+00 mtl=materials\gravel v=-217.9910,-19.6869,-135.6440;-217.9910,-19.6869,-138.8000;-221.4590,-19.6869,-137.9360
+[tas_editor] floorscan exact tri=428753 inr=0.991 tilt=0.000e+00 mtl=materials\wooden_board v=-214.8060,-23.1823,-122.7900;-212.1665,-23.1823,-127.7580;-214.8060,-23.1823,-127.7580
+[tas_editor] floorscan exact tri=296330 inr=0.921 tilt=0.000e+00 mtl=materials\wooden_board v=-222.0590,-19.6269,-130.7480;-219.8270,-19.6269,-127.8200;-219.8270,-19.6269,-132.3320
+[tas_editor] floorscan exact tri=296317 inr=0.904 tilt=0.000e+00 mtl=materials\wooden_board v=-218.0510,-19.6269,-129.9800;-219.2510,-19.6269,-127.8200;-214.4510,-19.6269,-127.8200
+[tas_editor] floorscan exact tri=296344 inr=0.891 tilt=0.000e+00 mtl=materials\wooden_board v=-223.3280,-19.6269,-132.0440;-219.8510,-19.6269,-133.5080;-222.2390,-19.6269,-134.9960
+[tas_editor] floorscan exact tri=418558 inr=0.890 tilt=0.000e+00 mtl=materials\concrete v=-248.5105,-24.7992,-136.2971;-251.0880,-24.7992,-132.5545;-248.5105,-24.7992,-132.5403
+[tas_editor] floorscan exact tri=428795 inr=0.882 tilt=0.000e+00 mtl=materials\wooden_board v=-214.8060,-23.1823,-122.7900;-215.5800,-23.1823,-120.3630;-212.0160,-23.1823,-120.3630
+[tas_editor] floorscan exact tri=314362 inr=0.845 tilt=0.000e+00 mtl=materials\wooden_board v=-237.7360,-16.8913,-154.6520;-237.7360,-16.8913,-151.4590;-232.7130,-16.8913,-159.0630
+[tas_editor] floorscan exact tri=314360 inr=0.810 tilt=0.000e+00 mtl=materials\wooden_board v=-232.7130,-16.8913,-159.0630;-236.0060,-16.8913,-159.0630;-237.7360,-16.8913,-155.9110
+[tas_editor] floorscan exact tri=418560 inr=0.807 tilt=0.000e+00 mtl=materials\concrete v=-248.5105,-24.7992,-136.2971;-251.0880,-24.7992,-136.2851;-251.2539,-24.7992,-133.2307
+[tas_editor] floorscan exact tri=292734 inr=0.787 tilt=0.000e+00 mtl=materials\wooden_board v=-218.5850,-19.9299,-160.0300;-222.0330,-19.9299,-159.6820;-219.8640,-19.9299,-157.9030
+[tas_editor] floorscan exact tri=314180 inr=0.764 tilt=0.000e+00 mtl=materials\wooden_board v=-232.8140,-20.0276,-157.9860;-236.5020,-20.0276,-158.6580;-236.1400,-20.0276,-156.6490
+[tas_editor] floorscan exact tri=314182 inr=0.742 tilt=0.000e+00 mtl=materials\wooden_board v=-234.7220,-20.0276,-153.9130;-232.8140,-20.0276,-153.9130;-232.8140,-20.0276,-157.9860
+[tas_editor] floorscan exact tri=296329 inr=0.739 tilt=0.000e+00 mtl=materials\wooden_board v=-222.0590,-19.6269,-130.7480;-222.0590,-19.6269,-127.8200;-219.8270,-19.6269,-127.8200
+[tas_editor] floorscan exact tri=314184 inr=0.737 tilt=0.000e+00 mtl=materials\wooden_board v=-234.8670,-20.0276,-153.8810;-232.8140,-20.0276,-157.9860;-236.1400,-20.0276,-155.1980
+[tas_editor] floorscan exact tri=296357 inr=0.711 tilt=0.000e+00 mtl=materials\wooden_board v=-224.2910,-19.6269,-138.8000;-223.4150,-19.6269,-135.6200;-222.0500,-19.6269,-137.2870
+[tas_editor] floorscan exact tri=301318 inr=0.705 tilt=0.000e+00 mtl=materials\gravel v=-221.6850,-19.6869,-137.3600;-222.0500,-19.6869,-135.6440;-217.9910,-19.6869,-135.6440
+[tas_editor] floorscan exact tri=335998 inr=0.683 tilt=0.000e+00 mtl=materials\wooden_board v=-223.1370,-19.9299,-165.3900;-224.7050,-19.9299,-165.6300;-224.7050,-19.9299,-160.2860
+[tas_editor] floorscan exact tri=296288 inr=0.672 tilt=0.000e+00 mtl=materials\wooden_board v=-223.4150,-19.6269,-135.0200;-225.3710,-19.6269,-135.0200;-224.6630,-19.6269,-132.4520
+[tas_editor] floorscan exact tri=335999 inr=0.666 tilt=0.000e+00 mtl=materials\wooden_board v=-221.4240,-19.9299,-165.3900;-223.1370,-19.9299,-165.3900;-224.7050,-19.9299,-160.2860
+[tas_editor] floorscan exact tri=301347 inr=0.642 tilt=0.000e+00 mtl=materials\gravel v=-222.7910,-19.6869,-129.3800;-225.3710,-19.6869,-127.8200;-222.0590,-19.6869,-127.8200
+[tas_editor] floorscan exact tri=296318 inr=0.641 tilt=0.000e+00 mtl=materials\wooden_board v=-218.0510,-19.6269,-129.9800;-214.4510,-19.6269,-127.8200;-215.8730,-19.6269,-130.3280
+[tas_editor] floorscan exact tri=428794 inr=0.622 tilt=0.000e+00 mtl=materials\wooden_board v=-210.6833,-23.1823,-127.7580;-212.1665,-23.1823,-127.7580;-209.9210,-23.1823,-122.5360
+[tas_editor] floorscan exact tri=335978 inr=0.620 tilt=0.000e+00 mtl=materials\wooden_board v=-224.7050,-19.9299,-169.6300;-224.7050,-19.9299,-166.0460;-223.1370,-19.9299,-166.0460
+[tas_editor] floorscan exact tri=314164 inr=0.616 tilt=0.000e+00 mtl=materials\wooden_board v=-241.9430,-20.0276,-151.4030;-241.9430,-20.0276,-148.3900;-240.4590,-20.0276,-150.1420
+[tas_editor] floorscan exact tri=296342 inr=0.608 tilt=0.000e+00 mtl=materials\wooden_board v=-223.3280,-19.6269,-132.0440;-222.0590,-19.6269,-130.7480;-219.8270,-19.6269,-132.3320
+[tas_editor] floorscan exact tri=460222 inr=0.568 tilt=0.000e+00 mtl=materials\earth v=-232.8250,-20.1950,-151.2580;-236.6640,-20.1950,-150.4880;-236.6640,-20.1950,-149.0370
+[tas_editor] floorscan exact tri=338443 inr=0.565 tilt=0.000e+00 mtl=materials\flooring_tile v=-218.2170,-19.8259,-156.7180;-215.8810,-19.8259,-156.7180;-216.8420,-19.8259,-158.1980
+[tas_editor] floorscan exact tri=296422 inr=0.562 tilt=0.000e+00 mtl=materials\wooden_board v=-218.5650,-15.8473,-135.2150;-225.8580,-15.8473,-135.2150;-225.8580,-15.8473,-133.9880
+[tas_editor] floorscan exact tri=428755 inr=0.546 tilt=0.000e+00 mtl=materials\wooden_board v=-212.0100,-23.1823,-121.9660;-214.8060,-23.1823,-122.7900;-212.0160,-23.1823,-120.3630
+[tas_editor] floorscan exact tri=428833 inr=0.533 tilt=0.000e+00 mtl=materials\gravel v=-212.7020,-23.1823,-131.2240;-212.1127,-23.1823,-128.1580;-210.6833,-23.1823,-128.1580
+[tas_editor] floorscan near tri=331265 inr=0.013 tilt=1.341e-07 mtl=materials\wooden_board v=-228.0680,-18.5929,-167.7940;-228.0940,-18.5929,-167.7940;-228.0940,-18.5929,-153.5730
+[tas_editor] floorscan near tri=331287 inr=0.013 tilt=1.341e-07 mtl=materials\wooden_board v=-228.0940,-18.5929,-153.5730;-228.0680,-18.5929,-153.5730;-228.0680,-18.5929,-167.7940
+[tas_editor] floorscan near tri=292786 inr=0.570 tilt=3.785e-07 mtl=materials\wooden_board v=-221.6320,-17.2339,-165.1980;-222.9280,-17.2339,-165.1980;-222.4810,-17.2339,-160.1590
+[tas_editor] floorscan near tri=292785 inr=0.972 tilt=3.785e-07 mtl=materials\wooden_board v=-222.9280,-17.2339,-165.1980;-224.9920,-17.2339,-160.1590;-222.4810,-17.2339,-160.1590
+[tas_editor] floorscan near tri=292787 inr=1.731 tilt=3.785e-07 mtl=materials\wooden_board v=-221.6320,-17.2339,-165.1980;-222.4810,-17.2339,-160.1590;-215.7610,-17.2339,-160.1590
+[tas_editor] floorscan near tri=292784 inr=0.990 tilt=4.878e-07 mtl=materials\wooden_board v=-222.9280,-17.2339,-165.1980;-224.9920,-17.2339,-169.9170;-224.9920,-17.2339,-160.1590
+[tas_editor] floorscan near tri=297459 inr=0.123 tilt=5.467e-07 mtl=materials\wooden_board v=-221.6010,-19.4510,-137.8620;-221.5470,-19.4510,-137.6120;-218.1340,-19.4510,-138.3360
+[tas_editor] floorscan near tri=297460 inr=0.123 tilt=5.467e-07 mtl=materials\wooden_board v=-218.1340,-19.4510,-138.3360;-218.1880,-19.4510,-138.5860;-221.6010,-19.4510,-137.8620
+[tas_editor] floorscan near tri=418147 inr=0.007 tilt=5.657e-07 mtl=materials\metal v=-243.3807,-22.6424,-132.7363;-243.3807,-22.6424,-136.1079;-243.3945,-22.6424,-136.1079
+[tas_editor] floorscan near tri=314834 inr=0.131 tilt=7.554e-07 mtl=materials\wooden_board v=-240.5360,-16.6793,-151.5700;-240.5360,-16.6793,-154.0950;-240.8140,-16.6793,-154.0950
+[tas_editor] floorscan near tri=314835 inr=0.131 tilt=7.554e-07 mtl=materials\wooden_board v=-240.8140,-16.6793,-154.0950;-240.8140,-16.6793,-151.5700;-240.5360,-16.6793,-151.5700
+[tas_editor] floorscan near tri=314860 inr=0.131 tilt=7.554e-07 mtl=materials\wooden_board v=-234.9250,-16.6793,-151.5700;-234.9250,-16.6793,-154.0950;-235.2030,-16.6793,-154.0950
+[tas_editor] floorscan near tri=314861 inr=0.131 tilt=7.554e-07 mtl=materials\wooden_board v=-235.2030,-16.6793,-154.0950;-235.2030,-16.6793,-151.5700;-234.9250,-16.6793,-151.5700
+[tas_editor] floorscan near tri=298912 inr=0.111 tilt=7.987e-07 mtl=materials\bricks v=-214.1510,-16.1349,-130.3280;-214.3910,-16.1349,-130.3280;-213.7310,-16.1349,-127.9400
+[tas_editor] floorscan near tri=428804 inr=0.090 tilt=8.185e-07 mtl=materials\wooden_board v=-209.6020,-23.1823,-127.6380;-209.7850,-23.1823,-122.6760;-209.6020,-23.1823,-122.6010
+[tas_editor] floorscan near tri=316863 inr=0.287 tilt=8.814e-07 mtl=materials\concrete v=-243.0040,-20.0611,-157.0520;-243.0040,-20.0611,-156.3810;-240.8400,-20.0611,-156.6800
+[tas_editor] floorscan near tri=318883 inr=0.054 tilt=1.069e-06 mtl=materials\stucco v=-243.5620,-17.3378,-154.5000;-243.5620,-17.3378,-152.7160;-243.4500,-17.3378,-152.7160
+[tas_editor] floorscan near tri=318884 inr=0.054 tilt=1.069e-06 mtl=materials\stucco v=-243.4500,-17.3378,-152.7160;-243.4500,-17.3378,-154.5000;-243.5620,-17.3378,-154.5000
+[tas_editor] floorscan near tri=319087 inr=0.054 tilt=1.069e-06 mtl=materials\stucco v=-232.1770,-17.3378,-152.7160;-232.1770,-17.3378,-154.5000;-232.2890,-17.3378,-154.5000
+[tas_editor] floorscan near tri=319088 inr=0.054 tilt=1.069e-06 mtl=materials\stucco v=-232.2890,-17.3378,-154.5000;-232.2890,-17.3378,-152.7160;-232.1770,-17.3378,-152.7160
+[tas_editor] floorscan slope tri=475621 inr=2.122 tilt=1.934e-01 mtl=materials\earth v=-211.2790,-18.8328,-113.5290;-217.5610,-18.8787,-112.5690;-214.7100,-17.3489,-105.2130
+[tas_editor] floorscan slope tri=475634 inr=2.036 tilt=1.167e-01 mtl=materials\earth v=-230.9890,-17.4630,-95.3214;-233.0190,-18.1685,-101.4700;-238.1410,-17.4306,-95.5084
+[tas_editor] floorscan slope tri=460205 inr=2.022 tilt=2.002e-02 mtl=materials\earth v=-242.9140,-20.1950,-159.3610;-232.8250,-20.1950,-159.3610;-238.9390,-20.0981,-164.2000
+[tas_editor] floorscan slope tri=475633 inr=2.017 tilt=1.083e-01 mtl=materials\earth v=-225.8790,-17.8506,-100.7490;-233.0190,-18.1685,-101.4700;-230.9890,-17.4630,-95.3214
+[tas_editor] floorscan slope tri=476809 inr=1.980 tilt=4.230e-02 mtl=materials\earth v=-237.1420,-19.7246,-131.4360;-239.5140,-19.5107,-125.8450;-231.1320,-19.8427,-127.3700
+[tas_editor] floorscan seam tri=321029 tri2=321042 p=-229.5550,-19.5704,-123.2140 q=-206.7910,-19.5704,-123.1780
+[tas_editor] floorscan seam tri=321046 tri2=321131 p=-229.5550,-18.1452,-123.1150 q=-206.7910,-18.1452,-123.1520
+[tas_editor] floorscan seam tri=321116 tri2=321131 p=-229.5520,-18.1452,-123.1520 q=-206.7910,-18.1452,-123.1520
+[tas_editor] floorscan seam tri=321024 tri2=321116 p=-229.5490,-18.1452,-123.1780 q=-206.7910,-18.1452,-123.1520
+[tas_editor] floorscan seam tri=331262 tri2=331292 p=-228.0680,-20.0181,-173.4910 q=-228.0310,-20.0181,-153.5730
+[tas_editor] floorscan seam tri=331302 tri2=331308 p=-228.1300,-18.5929,-173.4910 q=-228.0940,-18.5929,-153.5730
+[tas_editor] floorscan seam tri=320902 tri2=320933 p=-229.6450,-19.5406,-123.2130 q=-229.6080,-19.5406,-142.0490
+[tas_editor] floorscan seam tri=320935 tri2=320943 p=-229.7070,-18.1155,-142.0490 q=-229.6710,-18.1155,-123.2130
+[tas_editor] floorscan seam tri=320893 tri2=320935 p=-229.6710,-18.1155,-142.0460 q=-229.6710,-18.1155,-123.2130
+[tas_editor] floorscan seam tri=320893 tri2=320928 p=-229.6710,-18.1155,-123.2130 q=-229.6450,-18.1155,-142.0430
+[tas_editor] floorscan seam tri=331268 tri2=331269 p=-228.0680,-18.8457,-153.5730 q=-228.0310,-18.8457,-167.8000
+[tas_editor] floorscan seam tri=297638 tri2=297639 p=-225.7050,-15.9095,-132.7150 q=-214.0750,-15.9095,-132.4200
+[tas_editor] floorscan seam tri=331136 tri2=331137 p=-222.3400,-20.0478,-153.5460 q=-210.9580,-20.0478,-153.5090
+[tas_editor] floorscan seam tri=331269 tri2=331272 p=-228.0680,-18.8457,-153.5730 q=-228.0310,-18.8457,-164.9540
+[tas_editor] floorscan seam tri=331174 tri2=331175 p=-222.3370,-18.6227,-153.4830 q=-210.9580,-18.6227,-153.4460
+[tas_editor] floorscan seam tri=331152 tri2=331153 p=-222.3370,-18.6227,-153.5090 q=-210.9580,-18.6227,-153.4830
+[tas_editor] floorscan seam tri=331153 tri2=331175 p=-222.3370,-18.6227,-153.4830 q=-210.9580,-18.6227,-153.4830
+[tas_editor] floorscan seam tri=297246 tri2=297247 p=-225.7050,-15.8976,-135.4000 q=-214.3680,-15.8976,-135.6360
+[tas_editor] floorscan seam tri=315600 tri2=315601 p=-243.3390,-16.6681,-159.0500 q=-232.3560,-16.6681,-159.2510
+[tas_editor] floorscan seam tri=315594 tri2=315595 p=-243.3390,-16.6681,-151.5700 q=-232.3830,-16.6681,-151.3480
+[tas_editor] floorscan end

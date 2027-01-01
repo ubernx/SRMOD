@@ -1,0 +1,20 @@
+; The script of session_restore_on_quit (tools/tas_scenarios/session_restore_on_quit.py, spec A7):
+; it changes four of the five strafebot values the session borrows (tas_strafebot, its side and both
+; margins), walks forward for 20 physics steps and then waits for a zone it never reaches, so that
+; the session stands at a stall horizon with the program still running and the values still changed.
+; The configuration of the scenario has other values; the session gives them back when it ends
+; (quit, disconnect, close stay). save_name names tas_test_base, the harness's copy of cnpptower.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
+tas_strafebot 0
+tas_strafebot_side 1
+tas_strafebot_kick_margin 0.009
+tas_strafebot_band_margin 0.007
++forward
+waitPH(20)
+zone(0, 1000, 0 | 1, 1, 1, 0, 0)
+-forward

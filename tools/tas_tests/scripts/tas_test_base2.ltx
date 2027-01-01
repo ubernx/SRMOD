@@ -1,0 +1,30 @@
+; The changed text of the session_text scenario (tools/tas_scenarios/session_text.py): the script
+; of tools/tas_tests/scripts/tas_test_base.ltx with two wait values changed (waitPH(35) is
+; waitPH(34), waitPH(300) is waitPH(250)) and one yaw(30) added after the last airborne(), so
+; that the actor still reaches the drop every airborne() waits for. Outside the editor the harness
+; installs it as the only default script of the save tas_test_base; in the editor it is loaded as
+; the new text of the project tas_test_base with tas_editor_load_text.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++autosprint
++forward
+waitPH(5)
+-forward
+waitPH(34)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(40)
+-crouch
+airborne()
+yaw(30)
+waitPH(250)
+-forward
+-autosprint

@@ -1,0 +1,8 @@
+@log script_roots_list begin
+@wait_menu
+tas_replayer 1
+tas_replayer_reload
+tas_replayer_list
+@log script_roots_list end
+@flush
+quit

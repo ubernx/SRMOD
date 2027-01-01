@@ -1,0 +1,63 @@
+# tas_dump v1
+file tasc_plain.ltx
+accepted 1
+type level
+level_key l05bar
+start_zone 1 43A384FE 40A15810 C3217375 3E4CCCCD 3E4CCCCD 3E4CCCCD 00000000 00000000 3F800000 00000000 00000000 00000000 3F800000 80000000 80000000 00000000 3F800000
+event yaw(-44);pitch(25);+autosprint;+forward;;zone(324, 6, -161.75 | 2, 3, 0, 44, 90);;+jump;airborne();-jump;ground();waitPH(4);;waitMS(500);;yawspeed(240);pitchspeed(90);;+crouch;+moveleft;+moveright;+back;+walk;+left;+right;+up;+down;+leanleft;+leanright;+fire;+zoom;;inventory;medkit;bandage;sprint;drop;quicksave;quickload;jump;knife;pistol;rifle;nade;binoc;;bolt;reload;type;launcher;use;pause;escape;firemode;timeaccel;timedeccel;mouse1click;mouse2click;;cursorX(10);cursorY(20);loadingStage(3);
+cell 0 204 C2300000
+cell 1 205 41C80000
+cell 2 16 3F800000
+cell 3 4 3F800000
+cell 4 211 00000000
+cell 5 15 3F800000
+cell 6 209 00000000
+cell 7 15 00000000
+cell 8 210 00000000
+cell 9 200 40800000
+cell 10 201 43FA0000
+cell 11 202 43700000
+cell 12 203 42B40000
+cell 13 1 3F800000
+cell 14 2 3F800000
+cell 15 3 3F800000
+cell 16 5 3F800000
+cell 17 6 3F800000
+cell 18 7 3F800000
+cell 19 8 3F800000
+cell 20 9 3F800000
+cell 21 10 3F800000
+cell 22 11 3F800000
+cell 23 12 3F800000
+cell 24 13 3F800000
+cell 25 14 3F800000
+cell 26 100 00000000
+cell 27 101 00000000
+cell 28 102 00000000
+cell 29 103 00000000
+cell 30 104 00000000
+cell 31 105 00000000
+cell 32 106 00000000
+cell 33 107 00000000
+cell 34 108 00000000
+cell 35 109 00000000
+cell 36 110 00000000
+cell 37 111 00000000
+cell 38 112 00000000
+cell 39 113 00000000
+cell 40 114 00000000
+cell 41 115 00000000
+cell 42 116 00000000
+cell 43 117 00000000
+cell 44 118 00000000
+cell 45 119 00000000
+cell 46 120 00000000
+cell 47 121 00000000
+cell 48 122 00000000
+cell 49 123 00000000
+cell 50 124 00000000
+cell 51 206 41200000
+cell 52 207 41A00000
+cell 53 208 40400000
+zone 0 43A20000 40C00000 C321C000 40000000 40400000 00000000 42300000 42B40000 B3070C51 3F800000 B3026A1A BF3826A6 B33BBD2D BF31D522 BF31D522 00000000 3F3826A6
+# end cells=54 zones=1 console=0

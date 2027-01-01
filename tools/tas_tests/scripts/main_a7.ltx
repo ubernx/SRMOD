@@ -1,0 +1,14 @@
+; Script of the second game start of the replayer_api scenario (spec A7). The configuration
+; switches the strafebot on with side 2; this default script switches it off with side 1,
+; walks forward for 50 physics steps and ends. When the script stops, the replayer puts the
+; values back, so the configuration file written at exit still holds the bot on, side 2.
+
+[script_stats]
+script_type = default
+
+[script_event]
+tas_strafebot 0
+tas_strafebot_side 1
++forward
+waitPH(50)
+-forward

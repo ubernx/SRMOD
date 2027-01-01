@@ -1,0 +1,14 @@
+; The project of the sim_horizon scenario (tools/tas_scenarios/sim_horizon.py): "use" is an item
+; the frozen world cannot execute truthfully, so the session's simulation ends before it at an item
+; horizon. The scenario also writes a variant with "g_god on" in place of "use".
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++forward
+waitPH(20)
+use
+waitPH(20)
+-forward

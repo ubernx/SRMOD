@@ -1,0 +1,9 @@
+# tas_dump v1
+file tasc_default.ltx
+accepted 1
+type default
+level_key tascdefault
+start_zone 0
+event waitMS(1)
+cell 0 201 3F800000
+# end cells=1 zones=0 console=0

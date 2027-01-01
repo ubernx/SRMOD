@@ -1,0 +1,42 @@
+# tas_dump v1
+file tasc_lift_opt.ltx
+accepted 1
+type extended
+level_key tascliftopt
+start_zone 0
+event liftprimerfast(back, forward);LiftPrimerFast(Back, Forward, lead=5, extra=2, start=1.3);liftturn(6.74);liftturn(-173.604, key=back+moveleft);liftaccel(back, lazyheight=55.13, floor=35);liftaccel(back, lazyheight=30);liftaccel(back, 55);liftturn(5, key=up);liftaccel(back, 10, lazyheight=12);liftprimerfast(back)
+cell 0 1 3F800000
+cell 1 5 3F800000
+cell 2 233 41900000
+cell 3 5 00000000
+cell 4 216 3F800000
+cell 5 107 00000000
+cell 6 209 00000000
+cell 7 215 BD4CCCCD
+cell 8 4 3F800000
+cell 9 1 3F800000
+cell 10 5 3F800000
+cell 11 234 40A00000
+cell 12 233 41900000
+cell 13 5 00000000
+cell 14 216 3F800000
+cell 15 200 40000000
+cell 16 107 00000000
+cell 17 209 00000000
+cell 18 229 3FA66666
+cell 19 4 3F800000
+cell 20 235 40D7AE14
+cell 21 236 40C00000
+cell 22 235 C32D9AA0
+cell 23 220 40000000
+cell 24 221 420C0000
+cell 25 227 425C0000
+cell 26 237 3F800000
+cell 27 223 425C851F
+cell 28 220 40000000
+cell 29 227 425C0000
+cell 30 237 3F800000
+cell 31 223 41F00000
+cell 32 220 40000000
+cell 33 223 425C0000
+# end cells=34 zones=0 console=0

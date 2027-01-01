@@ -1,0 +1,29 @@
+; The text of the interactive edits of the checkpoints scenario (tools/tas_scenarios/checkpoints.py,
+; Task 12 of plan 1): tools/tas_tests/scripts/tas_test_base.ltx with one yaw after the last
+; airborne(), as in tas_test_base2.ltx. "tas_editor_selftest interactive" replaces the mark with 11
+; to 30 in twenty texts in consecutive frames; outside the editor the harness installs the text with
+; 30 as the only default script of the save tas_test_base.
+
+[script_stats]
+script_type = default
+save_name = tas_test_base
+
+[script_event]
++autosprint
++forward
+waitPH(5)
+-forward
+waitPH(35)
++forward
+waitPH(10)
+jump
+airborne()
+ground()
++crouch
+waitPH(40)
+-crouch
+airborne()
+yaw(@YAW@)
+waitPH(300)
+-forward
+-autosprint

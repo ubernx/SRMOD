@@ -1,0 +1,22 @@
+# tas_tokens v1
+token 0 wait opcode=201 hold=0 value=3F800000 zone=0 name=waitms text=waitMS(1)
+token 1 include opcode=0 hold=0 value=00000000 zone=0 name=tasc_inc_target text=run(tasc_inc_target)
+token 2 wait opcode=201 hold=0 value=40000000 zone=0 name=waitms text=waitMS(2)
+token 3 include opcode=0 hold=0 value=00000000 zone=0 name=tasc_inc_target text=run("tasc_inc_target.ltx")
+token 4 wait opcode=201 hold=0 value=40400000 zone=0 name=waitms text=waitMS(3)
+token 5 dropped opcode=0 hold=0 value=00000000 zone=0 name=tasc_missing text=run(tasc_missing)
+diagnostic 5 run() target 'tasc_missing' not found
+token 6 wait opcode=201 hold=0 value=40800000 zone=0 name=waitms text=waitMS(4)
+token 7 dropped opcode=0 hold=0 value=00000000 zone=0 name=tasc_plain_level text=run(tasc_plain_level)
+diagnostic 7 run() target 'tasc_plain_level' is not script_type=extended
+token 8 wait opcode=201 hold=0 value=40A00000 zone=0 name=waitms text=waitMS(5)
+cell 0 token=0
+cell 1 token=1
+cell 2 token=1
+cell 3 token=2
+cell 4 token=3
+cell 5 token=3
+cell 6 token=4
+cell 7 token=6
+cell 8 token=8
+# end tokens=9 cells=9
